@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Products</h2>
+
+{% for product in products %}
+    <div>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" width="100">
+        {% else %}
+            <p>No image available</p>
+        {% endif %}
+
+        <p>
+            <a href="{% url 'products:product_detail' product.id %}">
+                {{ product.name }}
+            </a>
+         {% include 'core/star_rating.html' with rating=product.average_rating|floatformat:0 %}        
+        </p>
+    </div>
+{% endfor %}
+
+
+{% endblock %}

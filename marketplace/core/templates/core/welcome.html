@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h1>Welcome to Jux Stores</h1>
+
+<a href="{% url 'accounts:login' %}">Login</a>
+<a href="{% url 'accounts:register' %}">Register</a>
+{% endblock %}

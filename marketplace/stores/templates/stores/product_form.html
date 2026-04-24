@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<h2>Add Product</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <label>Product Name</label>
+    {{ form.name }}
+
+    <label>Description</label>
+    {{ form.description }}
+
+    <label>Price</label>
+    {{ form.price }}
+
+    <!-- <label>Stock</label>
+    {{ form.stock }} -->
+
+    <label>Category</label>
+    {{ form.category }}
+
+    <button type="submit">Save Product</button>
+</form>
+
+{% endblock %}

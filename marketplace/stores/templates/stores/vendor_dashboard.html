@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>{{ store.name }}</h2>
+
+<a href="{% url 'stores:product_add' %}">Add Product</a>
+
+{% for product in products %}
+    <p>
+        {{ product.name }}
+        <a href="{% url 'stores:product_edit' product.id %}">Edit</a>
+        <a href="{% url 'stores:product_delete' product.id %}">Delete</a>
+    </p>
+{% endfor %}
+{% endblock %}

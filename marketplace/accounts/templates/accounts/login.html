@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Login to Jux Stores</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Username:</label><br>
+        <input type="text" name="username" required>
+    </p>
+
+    <p>
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+    </p>
+
+    <button type="submit">Login</button>
+</form>
+
+<p>
+    Don't have an account?
+    <a href="{% url 'accounts:register' %}">Register here</a>
+</p>
+
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li style="color:red;">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% endblock %}

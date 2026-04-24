@@ -1,0 +1,8 @@
+<h2>Create your store</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Store Name</label>
+    <input type="text" name="name" required>
+    <button type="submit">Create Store</button>
+</form>

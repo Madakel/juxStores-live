@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>All Products</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search products">
+</form>
+
+<h3>Categories</h3>
+<ul>
+{% for category in categories %}
+    <li>
+        <a href="{% url 'products:category_products' category.id %}">
+            {{ category.name }}
+        </a>
+    </li>
+{% endfor %}
+</ul>
+
+<h3>Products</h3>
+{% for product in products %}
+    <p>
+        <a href="{% url 'products:product_detail' product.id %}">
+            {{ product.name }}
+        </a>
+    </p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Your Orders</h2>
+
+{% for order in orders %}
+    <p>
+        <a href="{% url 'orders:order_detail' order.id %}">
+            Order {{ order.id }}
+        </a>
+    </p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Order {{ order.id }}</h2>
+
+{% for item in order.items.all %}
+    <p>
+        {{ item.product.name }} -
+        {{ item.quantity }}
+    </p>
+{% endfor %}
+
+<p>Status: {{ order.status }}</p>
+
+{% endblock %}

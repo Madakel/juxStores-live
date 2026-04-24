@@ -1,0 +1,7 @@
+{% for i in "12345" %}
+    {% if forloop.counter <= rating %}
+        <span style="color: gold;">★</span>
+    {% else %}
+        <span style="color: gray;">☆</span>
+    {% endif %}
+{% endfor %}
