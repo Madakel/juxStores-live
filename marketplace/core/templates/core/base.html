@@ -1,31 +1,149 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jux Stores</title>
+    <style>
+        /* Modern CSS Reset & Body Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #fcfcfc;
+            color: #333333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Sleek Navigation Bar */
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #555555;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #007bff;
+        }
+
+        /* Highlighting Dynamic Utility Actions like Logout/Login */
+        .nav-auth {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .nav-auth-login {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        .nav-auth-login:hover {
+            background-color: #0056b3;
+            color: #ffffff;
+        }
+
+        .nav-auth-logout {
+            background-color: #fff5f5;
+            color: #e53e3e;
+            border: 1px solid #fed7d7;
+        }
+
+        .nav-auth-logout:hover {
+            background-color: #ffe3e3;
+        }
+
+        /* Modern Notification Toast Layout */
+        .message-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto 0 auto;
+            padding: 0 40px;
+        }
+
+        .alert-toast {
+            background-color: #fff5f5;
+            color: #e53e3e;
+            border: 1px solid #fed7d7;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(229, 62, 62, 0.05);
+        }
+
+        /* Main Content wrapper */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+    </style>
 </head>
 <body>
 
-<nav>
-    <a href="{% url 'core:welcome' %}">Home</a>
-    <a href="{% url 'products:product_list' %}">Products</a>
-    <a href="{% url 'cart:cart_detail' %}">Cart</a>
-    <a href="{% url 'orders:order_list' %}">Orders</a>
+<!-- Dynamic, Spaced Layout Navigation Area -->
+<nav class="navbar">
+    <div class="nav-links">
+        <a href="{% url 'core:welcome' %}" class="nav-link">Home</a>
+        <a href="{% url 'products:product_list' %}" class="nav-link">Products</a>
+        <a href="{% url 'cart:cart_detail' %}" class="nav-link">Cart</a>
+        <a href="{% url 'orders:order_list' %}" class="nav-link">Orders</a>
+    </div>
 
-    {% if user.is_authenticated %}
-        <a href="{% url 'accounts:logout' %}">Logout</a>
-    {% else %}
-        <a href="{% url 'accounts:login' %}">Login</a>
-    {% endif %}
+    <div class="nav-links">
+        {% if user.is_authenticated %}
+            <a href="{% url 'accounts:logout' %}" class="nav-link nav-auth nav-auth-logout">Logout</a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="nav-link nav-auth nav-auth-login">Login</a>
+        {% endif %}
+    </div>
 </nav>
 
-<hr>
+<!-- Clean Notification Messages Banner wrapper -->
 {% if messages %}
-    {% for message in messages %}
-        <p style="color:red;">{{ message }}</p>
-    {% endfor %}
+    <div class="message-container">
+        {% for message in messages %}
+            <div class="alert-toast">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
 {% endif %}
-{% block content %}
-{% endblock %}
+
+<!-- Parent Container for Children Sub-Templates -->
+<main class="main-wrapper">
+    {% block content %}
+    {% endblock %}
+</main>
 
 </body>
 </html>

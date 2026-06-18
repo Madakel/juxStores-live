@@ -1,15 +1,182 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>{{ store.name }}</h2>
+<style>
+    .dashboard-container {
+        font-family: system-ui, -apple-system, sans-serif;
+        margin-top: 20px;
+    }
 
-<a href="{% url 'stores:product_add' %}">Add Product</a>
+    /* Header Row Layout */
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
 
-{% for product in products %}
-    <p>
-        {{ product.name }}
-        <a href="{% url 'stores:product_edit' product.id %}">Edit</a>
-        <a href="{% url 'stores:product_delete' product.id %}">Delete</a>
-    </p>
-{% endfor %}
+    .store-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
+
+    /* Core Action Primary Button */
+    .btn-add {
+        display: inline-block;
+        background-color: #28a745; /* Success green for adding */
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 24px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background-color 0.2s, transform 0.2s;
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.15);
+    }
+
+    .btn-add:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+        color: #ffffff;
+    }
+
+    /* Inventory Management Table */
+    .table-container {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        overflow-x: auto;
+    }
+
+    .management-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .management-table th {
+        padding: 16px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #666666;
+        border-bottom: 1px solid #eaeaea;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .management-table td {
+        padding: 16px;
+        font-size: 1rem;
+        color: #333333;
+        border-bottom: 1px solid #f6f6f6;
+        vertical-align: middle;
+    }
+
+    .management-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .product-name {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    /* Action Control Triggers */
+    .actions-cell {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-action {
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-edit {
+        background-color: #f1f3f5;
+        color: #495057;
+        border: 1px solid #dee2e6;
+    }
+
+    .btn-edit:hover {
+        background-color: #007bff;
+        color: #ffffff;
+        border-color: #007bff;
+    }
+
+    .btn-delete {
+        background-color: #fff5f5;
+        color: #e53e3e;
+        border: 1px solid #fed7d7;
+    }
+
+    .btn-delete:hover {
+        background-color: #e53e3e;
+        color: #ffffff;
+        border-color: #e53e3e;
+    }
+
+    /* Empty Fallback State Layout */
+    .empty-state {
+        background-color: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        color: #6c757d;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="dashboard-container">
+    
+    <!-- Header Block Row -->
+    <div class="dashboard-header">
+        <h2 class="store-title">{{ store.name }} Dashboard</h2>
+        <a href="{% url 'stores:product_add' %}" class="btn-add">
+            + Add New Product
+        </a>
+    </div>
+
+    <!-- Inventory Feed Grid -->
+    {% if products %}
+        <div class="table-container">
+            <table class="management-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th style="width: 200px; text-align: right;">Management Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td class="product-name">{{ product.name }}</td>
+                            <td style="text-align: right;">
+                                <div class="actions-cell" style="justify-content: flex-end;">
+                                    <a href="{% url 'stores:product_edit' product.id %}" class="btn-action btn-edit">Edit</a>
+                                    <a href="{% url 'stores:product_delete' product.id %}" class="btn-action btn-delete">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <!-- Dashboard Empty Framework Placeholder -->
+        <div class="empty-state">
+            <p>Your store doesn't have any products listed yet. Click "+ Add New Product" to populate your catalog.</p>
+        </div>
+    {% endif %}
+
+</div>
 {% endblock %}

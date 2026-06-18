@@ -1,27 +1,152 @@
-{% extends "core/base.html" %}
+{% extends 'core/base.html' %}
 
 {% block content %}
-<h2>Add Product</h2>
+<style>
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 20px;
+    }
 
-<form method="POST">
-    {% csrf_token %}
-    
-    <label>Product Name</label>
-    {{ form.name }}
+    .form-card {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 550px;
+        border: 1px solid #eaeaea;
+    }
 
-    <label>Description</label>
-    {{ form.description }}
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+        text-align: center;
+    }
 
-    <label>Price</label>
-    {{ form.price }}
+    .form-group {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
 
-    <!-- <label>Stock</label>
-    {{ form.stock }} -->
+    .form-label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #4a4a4a;
+        margin-bottom: 6px;
+    }
 
-    <label>Category</label>
-    {{ form.category }}
+    /* Style targets Django auto-rendered form input elements */
+    .form-card form input[type="text"],
+    .form-card form input[type="number"],
+    .form-card form textarea,
+    .form-card form select {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 1rem;
+        border: 1px solid #cccccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-family: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
 
-    <button type="submit">Save Product</button>
-</form>
+    .form-card form textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
 
+    .form-card form input:focus,
+    .form-card form textarea:focus,
+    .form-card form select:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background-color: #28a745; /* Green matching the dashboard Add button */
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.2s;
+        margin-top: 15px;
+    }
+
+    .btn-submit:hover {
+        background-color: #218838;
+    }
+
+    .actions-footer {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .btn-cancel {
+        color: #666666;
+        text-decoration: none;
+        font-size: 0.95rem;
+    }
+
+    .btn-cancel:hover {
+        color: #1a1a1a;
+        text-decoration: underline;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+        <h2 class="form-title">Add Product</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label">Product Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Price</label>
+                {{ form.price }}
+            </div>
+
+            <!-- Keep stock commented out but styled cleanly if uncommented later -->
+            <!-- 
+            <div class="form-group">
+                <label class="form-label">Stock</label>
+                {{ form.stock }}
+            </div> 
+            -->
+
+            <div class="form-group">
+                <label class="form-label">Category</label>
+                {{ form.category }}
+            </div>
+
+            <button type="submit" class="btn-submit">Save Product</button>
+        </form>
+
+        <div class="actions-footer">
+            <a href="{% url 'stores:vendor_dashboard'%}" class="btn-cancel">Cancel and Go Back</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

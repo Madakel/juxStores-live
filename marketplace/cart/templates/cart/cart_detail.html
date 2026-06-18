@@ -1,42 +1,236 @@
 {% extends "core/base.html" %}
 
 {% block content %}
-<h2>Your Cart</h2>
+<style>
+    .cart-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .cart-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 992px) {
+        .cart-layout {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+    }
+
+    /* Modern Table Design */
+    .cart-table-container {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        overflow-x: auto;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .cart-table th {
+        padding: 16px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #666666;
+        border-bottom: 1px solid #eaeaea;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .cart-table td {
+        padding: 20px 16px;
+        font-size: 1rem;
+        color: #333333;
+        border-bottom: 1px solid #f6f6f6;
+        vertical-align: middle;
+    }
+
+    .cart-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .product-name {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    /* Utility Delete Button */
+    .btn-remove {
+        color: #e53e3e;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background-color: #fff5f5;
+        border: 1px solid #fed7d7;
+        transition: all 0.2s ease;
+    }
+
+    .btn-remove:hover {
+        background-color: #ffe3e3;
+        color: #c53030;
+    }
+
+    /* Checkout Sidebar Card */
+    .summary-card {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        height: fit-content;
+    }
+
+    .summary-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #eaeaea;
+        padding-bottom: 12px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .total-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #4a4a4a;
+    }
+
+    .total-price {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #007bff;
+    }
+
+    .btn-checkout {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 16px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.2s;
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.2);
+    }
+
+    .btn-checkout:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    /* Empty Cart Layout */
+    .empty-cart {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 50px 30px;
+        text-align: center;
+        max-width: 500px;
+        margin: 40px auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .empty-cart p {
+        color: #666666;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .btn-shop {
+        display: inline-block;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background-color 0.2s;
+    }
+
+    .btn-shop:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<h2 class="cart-title">Your Cart</h2>
 
 {% if cart.items.all %}
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Subtotal</th>
-            <th>Action</th>
-        </tr>
+    <div class="cart-layout">
+        <!-- Left Column: Itemised Inventory Feed -->
+        <div class="cart-table-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart.items.all %}
+                    <tr>
+                        <td class="product-name">{{ item.product.name }}</td>
+                        <td>${{ item.product.price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td style="font-weight: 600;">${{ item.subtotal }}</td>
+                        <td>
+                            <a href="{% url 'cart:remove_from_cart' item.id %}" class="btn-remove">
+                                Remove
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-        {% for item in cart.items.all %}
-        <tr>
-            <td>{{ item.product.name }}</td>
-            <td>{{ item.product.price }}</td>
-            <td>{{ item.quantity }}</td>
-            <td>{{ item.subtotal }}</td>
-            <td>
-                <a href="{% url 'cart:remove_from_cart' item.id %}">
-                    Remove
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-
-    <h3>Total: {{ cart.total_price }}</h3>
-
-    <br>
-    <a href="{% url 'orders:checkout' %}">
-        <button>Proceed to Checkout</button>
-    </a>
+        <!-- Right Column: Interactive Financial Summary Panel -->
+        <div class="summary-card">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row">
+                <span class="total-label">Estimated Total:</span>
+                <span class="total-price">${{ cart.total_price }}</span>
+            </div>
+            <a href="{% url 'orders:checkout' %}" style="text-decoration: none;">
+                <button class="btn-checkout">Proceed to Checkout</button>
+            </a>
+        </div>
+    </div>
 
 {% else %}
-    <p>Your cart is empty.</p>
+    <!-- Empty Fallback Interface Block -->
+    <div class="empty-cart">
+        <p>Your cart is empty.</p>
+        <a href="{% url 'products:product_list' %}" class="btn-shop">Start Shopping</a>
+    </div>
 {% endif %}
 
 {% endblock %}

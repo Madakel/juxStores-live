@@ -1,0 +1,640 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM VARIABLES & BRAND TOKEN ENGINE
+   ========================================================================== */
+:root {
+    /* Brand Color Palette */
+    --clr-primary: #1d4ed8;            /* Premium Royal Blue */
+    --clr-primary-hover: #1e3a8a;      /* Deep Midnight Navy */
+    --clr-primary-alpha: rgba(29, 78, 216, 0.08);
+    --clr-accent: #0ea5e9;             /* Cyber Sky Blue for highlights */
+    --clr-success: #10b981;            /* Emerald Green for secure states */
+    --clr-error: #ef4444;              /* Crimson Red for system alerts */
+    
+    /* Neutral Hierarchy Scale */
+    --clr-slate-900: #0f172a;          /* Deepest Charcoal for heavy text */
+    --clr-slate-800: #1e293b;          /* Dark Slate for standard headers */
+    --clr-slate-600: #475569;          /* Muted Slate for secondary copy */
+    --clr-slate-400: #94a3b8;          /* Cool Gray for icons and borders */
+    --clr-slate-100: #f1f5f9;          /* Light Gray for input fields */
+    --clr-slate-50: #f8fafc;           /* Soft White for page canvas */
+    
+    /* Structural Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+    --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+    
+    /* Layout Definitions */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --timing-fast: 0.15s;
+    --timing-smooth: 0.3s;
+    --bezier-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   2. RESETS & GLOBAL STRUCTURAL CANVASES
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--clr-slate-50);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.03) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.03) 0px, transparent 50%);
+    color: var(--clr-slate-800);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* Utilities */
+a {
+    color: var(--clr-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--timing-fast) ease;
+}
+
+a:hover {
+    color: var(--clr-primary-hover);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. THE SPLIT-GRID MASTER CORE WRAPPER
+   ========================================================================== */
+.auth-page-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-split-wrapper {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background-color: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    width: 100%;
+    min-height: 720px;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+}
+
+/* ==========================================================================
+   4. LEFT SIDE - INFOMATIONAL MARKETING BANNER
+   ========================================================================== */
+.auth-marketing-side {
+    background: linear-gradient(135deg, var(--clr-slate-900) 0%, var(--clr-primary-hover) 50%, #0b0f19 100%);
+    color: #ffffff;
+    padding: 80px 60px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background glowing orbs */
+.auth-marketing-side::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+}
+
+.marketing-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.marketing-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--clr-accent);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+}
+
+.marketing-content h2 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #ffffff, var(--clr-slate-100));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.marketing-content > p {
+    color: var(--clr-slate-400);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 50px;
+}
+
+/* Features List Framework */
+.marketing-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-md);
+    transition: transform var(--timing-smooth) var(--bezier-bounce), background var(--timing-fast);
+}
+
+.feature-item:hover {
+    transform: translateX(8px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.feature-item i {
+    font-size: 20px;
+    color: var(--clr-primary);
+    background-color: #ffffff;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.feature-text-block h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.feature-text-block p {
+    font-size: 14px;
+    color: var(--clr-slate-400);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. RIGHT SIDE - FORM MODULE & INTERACTION STATES
+   ========================================================================== */
+.auth-form-side {
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+}
+
+.form-container-card {
+    width: 100%;
+}
+
+.form-header {
+    margin-bottom: 36px;
+}
+
+.form-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--clr-slate-900);
+    margin-bottom: 8px;
+    letter-spacing: -0.75px;
+}
+
+.form-subtitle {
+    font-size: 15px;
+    color: var(--clr-slate-600);
+}
+
+.form-subtitle a {
+    border-bottom: 2px solid rgba(29, 78, 216, 0.2);
+    padding-bottom: 2px;
+}
+.form-subtitle a:hover {
+    border-bottom-color: var(--clr-primary-hover);
+    text-decoration: none;
+}
+
+/* Global Summary Error Notification Layout Banner */
+.form-error-summary {
+    display: none; /* Controlled interactively via engine */
+    align-items: center;
+    gap: 14px;
+    background-color: #fff5f5;
+    border: 1px solid #feb2b2;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    color: var(--clr-error);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Input Fields and Group Elements */
+.form-group-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.form-group-wrapper label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--clr-slate-800);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.label-row-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-contextual-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-slate-600);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.input-relative-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-relative-box input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 1.5px solid var(--clr-slate-100);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    color: var(--clr-slate-900);
+    background-color: var(--clr-slate-50);
+    box-shadow: var(--shadow-inner);
+    transition: border-color var(--timing-fast) ease, background-color var(--timing-fast) ease, box-shadow var(--timing-fast) ease;
+}
+
+.input-relative-box input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 4px var(--clr-primary-alpha);
+}
+
+.field-icon {
+    position: absolute;
+    left: 18px;
+    color: var(--clr-slate-400);
+    font-size: 18px;
+    pointer-events: none;
+    transition: color var(--timing-fast) ease;
+}
+
+/* Change input icon tint when parent is focused */
+.input-relative-box input:focus ~ .field-icon {
+    color: var(--clr-primary);
+}
+
+.password-toggle-trigger {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--clr-slate-400);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--timing-fast) ease;
+}
+.password-toggle-trigger:hover {
+    color: var(--clr-slate-900);
+}
+
+/* Custom Anti-Bot Captcha Component Matrix */
+.captcha-layout-matrix {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+}
+
+.captcha-visual-pane {
+    background: repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 6px, #e2e8f0 6px, #e2e8f0 12px);
+    border: 1px dashed var(--clr-slate-400);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.captcha-visual-pane::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: rgba(239, 68, 68, 0.2);
+    top: 40%;
+    transform: rotate(-5deg);
+}
+
+.captcha-mock-characters {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--clr-slate-900);
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    user-select: none;
+    transform: skewX(-10deg);
+}
+
+.captcha-layout-matrix input {
+    padding-left: 18px;
+}
+
+/* Dynamic Field Validation Errors styles */
+.field-validation-message {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--clr-error);
+    margin-top: 4px;
+}
+
+.form-group-wrapper.invalid input {
+    border-color: var(--clr-error);
+    background-color: #fff5f5;
+}
+
+.form-group-wrapper.invalid .field-validation-message {
+    display: block;
+}
+
+/* ==========================================================================
+   6. CHECKBOX COMPLIANCE & CALL-TO-ACTION SYSTEMS
+   ========================================================================== */
+.form-checkbox-row {
+    margin: 28px 0;
+}
+
+.custom-checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--clr-slate-600);
+    font-weight: 500;
+    line-height: 1.4;
+    user-select: none;
+}
+
+.custom-checkbox-container input {
+    display: none;
+}
+
+.checkbox-checkmark-box {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--clr-slate-400);
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-slate-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: var(--timing-fast) ease;
+    margin-top: 1px;
+}
+
+.custom-checkbox-container:hover .checkbox-checkmark-box {
+    border-color: var(--clr-primary);
+    background-color: #ffffff;
+}
+
+.custom-checkbox-container input:checked + .checkbox-checkmark-box {
+    background-color: var(--clr-primary);
+    border-color: var(--clr-primary);
+    box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+}
+
+.custom-checkbox-container input:checked + .checkbox-checkmark-box::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #ffffff;
+    font-size: 11px;
+}
+
+/* Main Submission Action Button Module */
+.auth-submit-action-btn {
+    width: 100%;
+    background-color: var(--clr-primary);
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+    transition: background-color var(--timing-fast) ease, transform var(--timing-fast) ease, box-shadow var(--timing-fast) ease;
+}
+
+.auth-submit-action-btn:hover {
+    background-color: var(--clr-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);
+}
+
+.auth-submit-action-btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   7. SINGLE SIGN-ON ALTERNATIVE FEDERATION MATRIX
+   ========================================================================== */
+.auth-alternative-divider {
+    position: relative;
+    text-align: center;
+    margin: 36px 0 28px;
+}
+
+.auth-alternative-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background-color: var(--clr-slate-100);
+    z-index: 1;
+}
+
+.auth-alternative-divider span {
+    position: relative;
+    background-color: #ffffff;
+    padding: 0 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--clr-slate-400);
+    letter-spacing: 1px;
+    z-index: 2;
+}
+
+.sso-buttons-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.sso-provider-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1.5px solid var(--clr-slate-100);
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--clr-slate-800);
+    box-shadow: var(--shadow-sm);
+    transition: var(--timing-fast) ease;
+}
+
+.sso-provider-btn:hover {
+    background-color: var(--clr-slate-50);
+    border-color: var(--clr-slate-400);
+    transform: translateY(-1px);
+}
+
+.sso-google i { color: #ea4335; }
+.sso-microsoft i { color: #00a4ef; }
+
+.auth-footer-notice p {
+    font-size: 13px;
+    color: var(--clr-slate-600);
+    line-height: 1.6;
+    text-align: center;
+}
+
+.auth-footer-notice a {
+    color: var(--clr-slate-800);
+    text-decoration: underline;
+}
+
+/* Card Error Shaking Keyframes */
+@keyframes cardShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.shake-animation {
+    animation: cardShake 0.4s ease-in-out;
+}
+
+/* ==========================================================================
+   8. COMPREHENSIVE RESPONSIVE DISPATCH BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .auth-split-wrapper {
+        min-height: auto;
+    }
+    .auth-marketing-side {
+        padding: 40px;
+    }
+    .auth-form-side {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 900px) {
+    .auth-split-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+    }
+    .auth-marketing-side {
+        display: none; /* Safely fold informational side panel on smaller viewports */
+    }
+    .auth-form-side {
+        padding: 50px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+    .form-header h1 {
+        font-size: 26px;
+    }
+    .captcha-layout-matrix {
+        grid-template-columns: 1fr; /* Fold multi-column captcha onto stack on compact mobile views */
+        gap: 12px;
+    }
+    .captcha-visual-pane {
+        height: 48px;
+    }
+    .sso-buttons-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

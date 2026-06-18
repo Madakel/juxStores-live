@@ -1,8 +1,72 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h1>Welcome to Jux Stores</h1>
+<style>
+    .welcome-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        text-align: center;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 20px;
+    }
 
-<a href="{% url 'accounts:login' %}">Login</a>
-<a href="{% url 'accounts:register' %}">Register</a>
+    .welcome-title {
+        font-size: 2.5rem;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: #ffffff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-secondary {
+        background-color: #f8f9fa;
+        color: #333333;
+        border: 1px solid #ddd;
+    }
+
+    .btn-secondary:hover {
+        background-color: #e2e6ea;
+    }
+</style>
+
+<div class="welcome-container">
+    <h1 class="welcome-title">Welcome to Jux Stores</h1>
+    <p class="welcome-subtitle">Your one-stop shop for everything you need. Log in or create an account to start shopping.</p>
+    
+    <div class="button-group">
+        <a href="{% url 'accounts:login' %}" class="btn btn-primary">Login</a>
+        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Register</a>
+    </div>
+</div>
 {% endblock %}

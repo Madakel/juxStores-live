@@ -1,15 +1,149 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>Order {{ order.id }}</h2>
+<style>
+    .order-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
 
-{% for item in order.items.all %}
-    <p>
-        {{ item.product.name }} -
-        {{ item.quantity }}
-    </p>
-{% endfor %}
+    /* Header & Status Section */
+    .order-header-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        padding: 24px 30px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+    }
 
-<p>Status: {{ order.status }}</p>
+    .order-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin: 0;
+    }
 
+    /* Dynamic Status Badge Colors */
+    .status-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        border: 1px solid #bbdefb;
+    }
+
+    /* Invoice Items Card */
+    .receipt-card {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        margin-bottom: 25px;
+    }
+
+    .receipt-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #4a4a4a;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .receipt-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #f6f6f6;
+    }
+
+    .receipt-item-row:last-child {
+        border-bottom: none;
+    }
+
+    .item-name {
+        font-weight: 600;
+        color: #1a1a1a;
+        font-size: 1.05rem;
+    }
+
+    .item-qty {
+        color: #666666;
+        font-size: 0.95rem;
+        background-color: #f1f3f5;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-weight: 500;
+    }
+
+    /* Navigation Action Utilities */
+    .actions-row {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .btn-back {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #f1f3f5;
+        color: #495057;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+        background-color: #e2e6ea;
+    }
+</style>
+
+<div class="order-detail-container">
+    
+    <!-- Top Action Card: Identifiers and Status Indicators -->
+    <div class="order-header-card">
+        <h2 class="order-title">Order #{{ order.id }}</h2>
+        <span class="status-badge">
+            {{ order.status }}
+        </span>
+    </div>
+
+    <!-- Core Receipt Details Container -->
+    <div class="receipt-card">
+        <h3 class="receipt-title">Items Ordered</h3>
+        
+        {% for item in order.items.all %}
+            <div class="receipt-item-row">
+                <span class="item-name">{{ item.product.name }}</span>
+                <span class="item-qty">Qty: {{ item.quantity }}</span>
+                <!-- Optional: If your item model tracks a calculated subtotal price point, -->
+                <!-- you can add it here: <span style="font-weight: 600;">${{ item.price }}</span> -->
+            </div>
+        {% empty %}
+            <p style="color: #888888; font-style: italic;">No items found in this order reference.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Layout Navigation Row -->
+    <div class="actions-row">
+        <a href="{% url 'orders:order_list' %}" class="btn-back">
+            &larr; Back to My Orders
+        </a>
+    </div>
+
+</div>
 {% endblock %}

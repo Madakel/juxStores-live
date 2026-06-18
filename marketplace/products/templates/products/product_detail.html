@@ -1,32 +1,233 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>{{ product.name }}</h2>
-<p>
-    {% include 'core/star_rating.html' with rating=product.average_rating|floatformat:0 %}
-</p>
-<a href="{% url 'products:add_review' product.id%}">Write a Review</a>
+<style>
+    /* Main Layout Grid */
+    .detail-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        font-family: system-ui, -apple-system, sans-serif;
+        margin-top: 20px;
+    }
 
-<h3>Reviews</h3>
+    @media (max-width: 768px) {
+        .detail-container {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+    }
 
-{% for review in product.reviews.all %}
-    <div>
-        <strong>{{ review.user.username }}</strong>
-        {% include 'core/star_rating.html' with rating=review.rating %}        <p>{{ review.comment }}</p>
+    /* Product Image Presentation */
+    .image-pane {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .product-img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: contain;
+    }
+
+    .placeholder-img {
+        width: 100%;
+        height: 350px;
+        background-color: #f1f3f5;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #adb5bd;
+        font-weight: 500;
+    }
+
+    /* Info Content Layout */
+    .info-pane {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+
+    .rating-summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .product-price {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #007bff;
+        margin-bottom: 25px;
+    }
+
+    .section-header {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #4a4a4a;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 6px;
+    }
+
+    .product-desc {
+        font-size: 1.05rem;
+        color: #495057;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    /* Purchase Action button */
+    .btn-cart {
+        display: inline-block;
+        text-align: center;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 16px 32px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background-color 0.2s, transform 0.2s;
+        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.2);
+        margin-bottom: 40px;
+    }
+
+    .btn-cart:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    /* Review Workspace design */
+    .review-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .btn-review {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 6px 12px;
+        border: 1px solid #007bff;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-review:hover {
+        background-color: #007bff;
+        color: #ffffff;
+    }
+
+    .review-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .review-card {
+        background-color: #ffffff;
+        border: 1px solid #f0f0f0;
+        padding: 15px 20px;
+        border-radius: 8px;
+    }
+
+    .review-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .review-user {
+        font-weight: 600;
+        color: #333333;
+    }
+
+    .review-comment {
+        color: #555555;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .empty-reviews {
+        color: #888888;
+        font-style: italic;
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 6px;
+        text-align: center;
+    }
+</style>
+
+<div class="detail-container">
+    <!-- Left Pane: Visual Asset Showcase -->
+    <div class="image-pane">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+        {% else %}
+            <div class="placeholder-img">
+                <span>No Image Available</span>
+            </div>
+        {% endif %}
     </div>
-{% empty %}
-    <p>No reviews yet</p>
-{% endfor %}
 
-{% if product.image %}
-    <img src="{{ product.image.url }}" width="200">
-{% endif %}
+    <!-- Right Pane: Text Content & Purchases -->
+    <div class="info-pane">
+        <h2 class="product-title">{{ product.name }}</h2>
+        
+        <div class="rating-summary">
+            {% include 'core/star_rating.html' with rating=product.average_rating|floatformat:0 %}
+        </div>
 
-<p>{{ product.description }}</p>
-<p>Price: {{ product.price }}</p>
+        <div class="product-price">
+            ${{ product.price }}
+        </div>
 
-<a href="{% url 'cart:add_to_cart' product.id %}">
-    Add to Cart
-</a>
+        <h3 class="section-header">Description</h3>
+        <p class="product-desc">{{ product.description }}</p>
 
+        <a href="{% url 'cart:add_to_cart' product.id %}" class="btn-cart">
+            Add to Cart
+        </a>
+
+        <!-- Reviews Management Section -->
+        <div class="review-header-row">
+            <h3 class="section-header" style="margin-bottom: 0; border: none; padding: 0;">Customer Reviews</h3>
+            <a href="{% url 'products:add_review' product.id%}" class="btn-review">Write a Review</a>
+        </div>
+
+        <div class="review-list">
+            {% for review in product.reviews.all %}
+                <div class="review-card">
+                    <div class="review-meta">
+                        <span class="review-user">{{ review.user.username }}</span>
+                        {% include 'core/star_rating.html' with rating=review.rating %}
+                    </div>
+                    <p class="review-comment">{{ review.comment }}</p>
+                </div>
+            {% empty %}
+                <p class="empty-reviews">No reviews yet. Be the first to write one!</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,13 +1,128 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>Your Orders</h2>
+<style>
+    .orders-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
 
-{% for order in orders %}
-    <p>
-        <a href="{% url 'orders:order_detail' order.id %}">
-            Order {{ order.id }}
-        </a>
-    </p>
-{% endfor %}
+    /* Core Container Layout */
+    .orders-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 800px;
+    }
+
+    /* Individual Order History Card Blueprint */
+    .order-card {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+    }
+
+    .order-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        border-color: #dcdcdc;
+    }
+
+    .order-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .order-number {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    /* Action Interactive Link Element */
+    .btn-detail {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #f1f3f5;
+        color: #495057;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-detail:hover {
+        background-color: #007bff;
+        color: #ffffff;
+    }
+
+    /* Empty State fallback container card */
+    .empty-orders {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 50px 30px;
+        text-align: center;
+        max-width: 500px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .empty-orders p {
+        color: #666666;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .btn-shop {
+        display: inline-block;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background-color 0.2s;
+    }
+
+    .btn-shop:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<h2 class="orders-title">Your Orders</h2>
+
+<div class="orders-container">
+    {% for order in orders %}
+        <div class="order-card">
+            <div class="order-info">
+                <span class="order-number">Order #{{ order.id }}</span>
+                <!-- Tip: If your Order model has dates or pricing, you can print them here: -->
+                <!-- <span class="order-meta">Placed on: {{ order.created_at|date:"F d, Y" }} | Total: ${{ order.total_price }}</span> -->
+            </div>
+            
+            <a href="{% url 'orders:order_detail' order.id %}" class="btn-detail">
+                View Details
+            </a>
+        </div>
+    {% empty %}
+        <!-- Clean interface block shown when users have never made a purchase -->
+        <div class="empty-orders">
+            <p>You haven't placed any orders yet.</p>
+            <a href="{% url 'products:product_list' %}" class="btn-shop">Explore Products</a>
+        </div>
+    {% endfor %}
+</div>
+
 {% endblock %}

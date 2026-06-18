@@ -1,13 +1,139 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>{{ category.name }}</h2>
+<style>
+    .page-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
 
-{% for product in products %}
-    <p>
-        <a href="{% url 'products:product_detail' product.id %}">
-            {{ product.name }}
-        </a>
-    </p>
-{% endfor %}
+    .category-subtitle {
+        font-size: 1.05rem;
+        color: #666666;
+        margin-bottom: 35px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Grid Layout for Products */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .product-card {
+        background-color: #ffffff;
+        border: 1px solid #eaeaea;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 150px;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        border-color: #dcdcdc;
+    }
+
+    .product-link {
+        text-decoration: none;
+        color: #1a1a1a;
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .product-link:hover {
+        color: #007bff;
+    }
+
+    .btn-view {
+        display: inline-block;
+        padding: 10px 16px;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background-color 0.2s;
+    }
+
+    .btn-view:hover {
+        background-color: #0056b3;
+    }
+
+    /* Actions & Navigation Utilities */
+    .actions-row {
+        margin-top: 40px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .btn-back {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #f1f3f5;
+        color: #495057;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+        background-color: #e2e6ea;
+    }
+
+    /* Feedback message when category has no data */
+    .empty-state {
+        background-color: #f8f9fa;
+        border: 2px dashed #dee2e6;
+        border-radius: 12px;
+        padding: 40px;
+        text-align: center;
+        color: #6c757d;
+        font-size: 1.1rem;
+        grid-column: 1 / -1;
+    }
+</style>
+
+<h2 class="page-title">{{ category.name }}</h2>
+<p class="category-subtitle">Browsing all products filed under the {{ category.name }} department.</p>
+
+<!-- Products Grid Area -->
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <a href="{% url 'products:product_detail' product.id %}" class="product-link">
+                {{ product.name }}
+            </a>
+            <a href="{% url 'products:product_detail' product.id %}" class="btn-view">
+                View Details
+            </a>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <p>No products are currently available in this category.</p>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- Bottom Navigation Actions -->
+<div class="actions-row">
+    <a href="{% url 'products:product_list' %}" class="btn-back">
+        &larr; Back to All Products
+    </a>
+</div>
 {% endblock %}
