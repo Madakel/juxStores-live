@@ -13,11 +13,21 @@ class ProductForm(forms.ModelForm):
         model = Product
         fields = ['name', 'description', 'price', 'category']  # stock optional
 
+
+
 class ReviewForm(forms.ModelForm):
-    rating = forms.ChoiceField(
-        choices=[(5, '★★★★★'), (4, '★★★★'), (3, '★★★'), (2, '★★'), (1, '★')],
-        widget=forms.RadioSelect
-    )
+    class Meta:
+        model = Review
+        fields = ['rating', 'comment']
+        widgets = {
+            'rating': forms.RadioSelect(choices=[(i, f"{i} Star") for i in range(1, 6)]),
+            'comment': forms.Textarea(attrs={
+                'rows': 4,
+                'placeholder': 'Write your feedback here...',
+                'class': 'checkout-input'
+            }),
+        }
+
     class Meta:
         model = Review
         fields = ['rating', 'comment']

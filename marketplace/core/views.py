@@ -11,16 +11,6 @@ def welcome_view(request):
     return render(request, 'core/welcome.html')
 
 
-def customer_home(request):
-    products = Product.objects.all()
-    categories = Category.objects.all()
-
-    return render(request, 'core/customer_home.html', {
-        'products': products,
-        'categories': categories
-    })
-
-
 
 def customer_home(request):
     query = request.GET.get('q')
@@ -39,3 +29,8 @@ def customer_home(request):
         'products': products,
         'categories': categories
     })
+
+from django.shortcuts import render
+
+def about_view(request):
+    return render(request, 'core/about.html')  # Make sure about.html is inside core/templates/core/

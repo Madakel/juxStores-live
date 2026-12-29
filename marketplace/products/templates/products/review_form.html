@@ -1,18 +1,213 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<h2>Review {{ product.name }}</h2>
+<style>
+    .review-page{
+        display:flex;
+        justify-content:center;
+        padding:50px 20px;
+        background:#f9fafb;
+        min-height:80vh;
+    }
 
-<form method="post">
-    {% csrf_token %}
+    .review-card{
+        width:100%;
+        max-width:650px;
+        background:#ffffff;
+        border-radius:20px;
+        overflow:hidden;
+        box-shadow:0 18px 45px rgba(0,0,0,.08);
+        border:1px solid #e5e7eb;
+    }
 
-    <p>Select Rating:</p>
-    {{ form.rating }}
+    /* Top product header */
+    .product-header{
+        background:linear-gradient(135deg,#2563eb,#1e40af);
+        color:white;
+        padding:25px;
+        display:flex;
+        align-items:center;
+        gap:15px;
+    }
 
-    <p>Your Comment:</p>
-    {{ form.comment }}
+    .product-image{
+        width:60px;
+        height:60px;
+        border-radius:12px;
+        background:rgba(255,255,255,.2);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:1.5rem;
+    }
 
-    <button type="submit">Submit Review</button>
-</form>
+    .product-info h2{
+        margin:0;
+        font-size:1.3rem;
+        font-weight:800;
+    }
+
+    .product-info p{
+        margin:3px 0 0;
+        font-size:.9rem;
+        opacity:.9;
+    }
+
+    /* Body */
+    .review-body{
+        padding:35px;
+    }
+
+    .section-title{
+        font-size:1.5rem;
+        font-weight:800;
+        color:#111827;
+        margin-bottom:8px;
+    }
+
+    .subtitle{
+        color:#6b7280;
+        margin-bottom:25px;
+    }
+
+    .form-group{
+        margin-bottom:20px;
+        display:flex;
+        flex-direction:column;
+    }
+
+    label{
+        font-weight:600;
+        margin-bottom:8px;
+        color:#374151;
+    }
+
+    select, textarea{
+        border:1px solid #d1d5db;
+        border-radius:12px;
+        padding:12px;
+        font-size:1rem;
+        transition:.2s;
+        font-family:inherit;
+    }
+
+    textarea{
+        min-height:140px;
+        resize:vertical;
+    }
+
+    select:focus,
+    textarea:focus{
+        outline:none;
+        border-color:#2563eb;
+        box-shadow:0 0 0 4px rgba(37,99,235,.1);
+    }
+
+    /* Button */
+    .btn-submit{
+        width:100%;
+        padding:14px;
+        background:#16a34a;
+        color:white;
+        border:none;
+        border-radius:12px;
+        font-weight:700;
+        cursor:pointer;
+        transition:.25s;
+        margin-top:10px;
+    }
+
+    .btn-submit:hover{
+        background:#15803d;
+        transform:translateY(-2px);
+    }
+
+    /* small rating hint */
+    .rating-hint{
+        font-size:.85rem;
+        color:#6b7280;
+        margin-top:5px;
+    }
+</style>
+
+<div class="review-page">
+
+    <div class="review-card">
+
+        <!-- Product Header -->
+        <div class="product-header">
+
+            <div class="product-image">
+                📦
+            </div>
+
+            <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <p>Share your experience with this product</p>
+            </div>
+
+        </div>
+
+        <!-- Review Form -->
+        <div class="review-body">
+
+            <h3 class="section-title">Leave a Review ⭐</h3>
+            <p class="subtitle">Your feedback helps other shoppers decide better.</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Rating</label>
+                    {{ form.rating }}
+                    <div class="rating-hint">Choose 1 (worst) to 5 (best)</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Comment</label>
+                    {{ form.comment }}
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Submit Review
+                </button>
+            </form>
+
+            {% comment %} Place inside your review form {% endcomment %}
+<div class="interactive-star-rating">
+    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Your Rating</label>
+    
+    <div class="star-input-group" style="display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.25rem;">
+        <input type="radio" id="star5" name="rating" value="5" required style="display: none;" />
+        <label for="star5" title="5 Stars" style="cursor: pointer; font-size: 1.5rem; color: #cbd5e1;"><i class="fa-solid fa-star"></i></label>
+
+        <input type="radio" id="star4" name="rating" value="4" style="display: none;" />
+        <label for="star4" title="4 Stars" style="cursor: pointer; font-size: 1.5rem; color: #cbd5e1;"><i class="fa-solid fa-star"></i></label>
+
+        <input type="radio" id="star3" name="rating" value="3" style="display: none;" />
+        <label for="star3" title="3 Stars" style="cursor: pointer; font-size: 1.5rem; color: #cbd5e1;"><i class="fa-solid fa-star"></i></label>
+
+        <input type="radio" id="star2" name="rating" value="2" style="display: none;" />
+        <label for="star2" title="2 Stars" style="cursor: pointer; font-size: 1.5rem; color: #cbd5e1;"><i class="fa-solid fa-star"></i></label>
+
+        <input type="radio" id="star1" name="rating" value="1" style="display: none;" />
+        <label for="star1" title="1 Star" style="cursor: pointer; font-size: 1.5rem; color: #cbd5e1;"><i class="fa-solid fa-star"></i></label>
+    </div>
+</div>
+
+<style>
+    /* Highlight stars on hover and when checked */
+    .star-input-group label:hover,
+    .star-input-group label:hover ~ label,
+    .star-input-group input[type="radio"]:checked ~ label {
+        color: #f59e0b !important;
+    }
+</style>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

@@ -1,139 +1,141 @@
-{% extends 'core/base.html' %}
-
-{% block content %}
-<style>
-    .page-title {
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 5px;
-        font-family: system-ui, -apple-system, sans-serif;
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if category %}{{ category.name }} — JUX{% else %}All Products — JUX{% endif %}</title>
+  <link rel="stylesheet" href="{% static 'css/category_list.css' %}">
+  <style>
+    .cat-cart-form {
+      display: inline-flex;
+      margin: 0;
     }
+  </style>
+</head>
+<body data-theme="light">
+  <header class="cat-topbar">
+    <div class="cat-container cat-topbar-inner">
+      <a href="/home/" class="cat-brand">JUX</a>
 
-    .category-subtitle {
-        font-size: 1.05rem;
-        color: #666666;
-        margin-bottom: 35px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
+      <nav class="cat-nav" aria-label="Primary Navigation">
+        <a href="/home/">Home</a>
+        <a href="/products/" class="is-active">Everything</a>
+        <a href="/cart/">Cart</a>
+        <a href="/orders/">Orders</a>
+      </nav>
 
-    /* Grid Layout for Products */
-    .product-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 25px;
-        margin-top: 20px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
+      <button type="button" id="themeToggleBtn" class="cat-theme-btn">Toggle Theme</button>
+    </div>
+  </header>
 
-    .product-card {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 20px;
-        text-align: center;
-        transition: transform 0.2s, box-shadow 0.2s;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 150px;
-    }
+  <main class="cat-main">
+    <section class="cat-hero">
+      <div class="cat-container">
+        <p class="cat-eyebrow">Catalog</p>
+        <h1 class="cat-title">
+          {% if category %}{{ category.name }}{% else %}All Products{% endif %}
+        </h1>
+        <p class="cat-subtitle">
+          {% if category %}
+            Showing items in <strong>{{ category.name }}</strong>.
+          {% else %}
+            Showing all products in your store.
+          {% endif %}
+        </p>
 
-    .product-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-        border-color: #dcdcdc;
-    }
+        {% if categories %}
+          <div class="cat-filter-bar">
+            <a href="/products/" class="cat-pill {% if not category %}is-active{% endif %}">All</a>
+            {% for cat in categories %}
+              {% if cat.slug %}
+                <a
+                  href="/products/category/{{ cat.slug }}/"
+                  class="cat-pill {% if category and category.id == cat.id %}is-active{% endif %}"
+                >
+                  {{ cat.name }}
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </section>
 
-    .product-link {
-        text-decoration: none;
-        color: #1a1a1a;
-        font-weight: 600;
-        font-size: 1.1rem;
-        display: block;
-        margin-bottom: 15px;
-    }
+    <section class="cat-catalog">
+      <div class="cat-container">
+        <div class="cat-grid">
+          {% for product in products %}
+            <article class="cat-card">
+              <a href="/products/{{ product.id }}/" class="cat-media-link">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}" class="cat-img" loading="lazy">
+                {% else %}
+                  <div class="cat-img-placeholder">No Image</div>
+                {% endif %}
+              </a>
 
-    .product-link:hover {
-        color: #007bff;
-    }
+              <div class="cat-card-body">
+                <div class="cat-card-meta">
+                  <span class="cat-badge">
+                    {% if product.category %}{{ product.category.name }}{% else %}Uncategorized{% endif %}
+                  </span>
+                  <span class="cat-rating">★ {{ product.average_rating|default:"0.0" }}</span>
+                </div>
 
-    .btn-view {
-        display: inline-block;
-        padding: 10px 16px;
-        background-color: #007bff;
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 6px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        transition: background-color 0.2s;
-    }
+                <h2 class="cat-card-title">
+                  <a href="/products/{{ product.id }}/">{{ product.name }}</a>
+                </h2>
 
-    .btn-view:hover {
-        background-color: #0056b3;
-    }
+                {% if product.description %}
+                  <p class="cat-card-desc">{{ product.description|truncatewords:18 }}</p>
+                {% endif %}
 
-    /* Actions & Navigation Utilities */
-    .actions-row {
-        margin-top: 40px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .btn-back {
-        display: inline-block;
-        padding: 12px 24px;
-        background-color: #f1f3f5;
-        color: #495057;
-        text-decoration: none;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .btn-back:hover {
-        background-color: #e2e6ea;
-    }
-
-    /* Feedback message when category has no data */
-    .empty-state {
-        background-color: #f8f9fa;
-        border: 2px dashed #dee2e6;
-        border-radius: 12px;
-        padding: 40px;
-        text-align: center;
-        color: #6c757d;
-        font-size: 1.1rem;
-        grid-column: 1 / -1;
-    }
-</style>
-
-<h2 class="page-title">{{ category.name }}</h2>
-<p class="category-subtitle">Browsing all products filed under the {{ category.name }} department.</p>
-
-<!-- Products Grid Area -->
-<div class="product-grid">
-    {% for product in products %}
-        <div class="product-card">
-            <a href="{% url 'products:product_detail' product.id %}" class="product-link">
-                {{ product.name }}
-            </a>
-            <a href="{% url 'products:product_detail' product.id %}" class="btn-view">
-                View Details
-            </a>
+                <div class="cat-card-footer">
+                  <span class="cat-price">${{ product.price }}</span>
+                  <div class="cat-card-actions">
+                    <a href="/products/{{ product.id }}/" class="cat-btn cat-btn-ghost">Details</a>
+                    <form method="post" action="/cart/add/{{ product.id }}/" class="cat-cart-form">
+                      {% csrf_token %}
+                      <button type="submit" class="cat-btn cat-btn-primary">Add to Cart</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </article>
+          {% empty %}
+            <div class="cat-empty">
+              <h2>No products found</h2>
+              <p>Add products in Django Admin or switch categories.</p>
+            </div>
+          {% endfor %}
         </div>
-    {% empty %}
-        <div class="empty-state">
-            <p>No products are currently available in this category.</p>
-        </div>
-    {% endfor %}
-</div>
+      </div>
+    </section>
+  </main>
 
-<!-- Bottom Navigation Actions -->
-<div class="actions-row">
-    <a href="{% url 'products:product_list' %}" class="btn-back">
-        &larr; Back to All Products
-    </a>
-</div>
-{% endblock %}
+  <footer class="cat-footer">
+    <div class="cat-container cat-footer-inner">
+      <span>DNK Storefront</span>
+      <span>Django &amp; CSS</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("themeToggleBtn");
+      const saved = localStorage.getItem("dnkTheme");
+      if (saved === "dark" || saved === "light") {
+        document.body.setAttribute("data-theme", saved);
+      }
+      if (btn) {
+        btn.addEventListener("click", function () {
+          const next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.body.setAttribute("data-theme", next);
+          localStorage.setItem("dnkTheme", next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

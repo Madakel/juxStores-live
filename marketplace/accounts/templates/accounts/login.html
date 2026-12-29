@@ -1,154 +1,191 @@
-{% extends 'core/base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Login | JuxStores</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
 
-{% block content %}
-<style>
-    .auth-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 80vh;
-        font-family: system-ui, -apple-system, sans-serif;
-        padding: 20px;
-    }
+    <!-- Main Container -->
+    <div class="page-wrapper">
+        
+        <!-- Top Announcement Bar -->
+        <div class="announcement-bar">
+            <p>Free shipping on all orders over $50 | Express Checkout Available</p>
+        </div>
 
-    .auth-card {
-        background-color: #ffffff;
-        padding: 40px;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        width: 100%;
-        max-width: 420px;
-        text-align: center;
-        border: 1px solid #eaeaea;
-    }
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <a href="base.html" class="brand-logo"></a>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>JuxStores</span>
+                </a>
+                
+                <div class="header-controls">
+                    <nav class="header-nav">
+                        <a href="{% url 'core:welcome' %}" class="nav-link">Home</a>
+                        <a href="{% url 'core:customer_home' %}" class="nav-link">Products</a>
+                        <a href="#">Deals</a>
+                        <a href="#">Help</a>
+                    </nav>
 
-    .brand-logo {
-        width: 80px;
-        height: auto;
-        margin-bottom: 20px;
-    }
-
-    .auth-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 25px;
-    }
-
-    .form-group {
-        text-align: left;
-        margin-bottom: 20px;
-    }
-
-    .form-label {
-        display: block;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #4a4a4a;
-        margin-bottom: 6px;
-    }
-
-    .form-input {
-        width: 100%;
-        padding: 12px 14px;
-        font-size: 1rem;
-        border: 1px solid #cccccc;
-        border-radius: 8px;
-        box-sizing: border-box;
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input:focus {
-        outline: none;
-        border-color: #007bff;
-        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
-    }
-
-    .btn-submit {
-        width: 100%;
-        padding: 14px;
-        background-color: #007bff;
-        color: #ffffff;
-        border: none;
-        border-radius: 8px;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        margin-top: 10px;
-        margin-bottom: 20px;
-    }
-
-    .btn-submit:hover {
-        background-color: #0056b3;
-    }
-
-    .auth-footer {
-        font-size: 0.95rem;
-        color: #666666;
-        margin-top: 15px;
-    }
-
-    .auth-link {
-        color: #007bff;
-        text-decoration: none;
-        font-weight: 600;
-    }
-
-    .auth-link:hover {
-        text-decoration: underline;
-    }
-
-    .message-list {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0 0 0;
-    }
-
-    .message-item {
-        background-color: #fff5f5;
-        color: #e53e3e;
-        padding: 12px;
-        border-radius: 6px;
-        font-size: 0.9rem;
-        border: 1px solid #fed7d7;
-        margin-bottom: 8px;
-        text-align: left;
-    }
-</style>
-
-<div class="auth-container">
-    <div class="auth-card">
-        <h2 class="auth-title">Login to Jux Stores</h2>
-
-        <form method="post">
-            {% csrf_token %}
-
-            <div class="form-group">
-                <label class="form-label">Username:</label>
-                <input type="text" name="username" class="form-input" required>
+                    <!-- Theme Toggle Switch -->
+                    <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                        <span id="themeLabel">Dark</span>
+                    </button>
+                </div>
             </div>
+        </header>
 
-            <div class="form-group">
-                <label class="form-label">Password:</label>
-                <input type="password" name="password" class="form-input" required>
+        <!-- Main Content Area -->
+        <main class="login-main">
+            <div class="login-card-container">
+                
+                <!-- Card Header -->
+                <div class="card-header">
+                    <h2>Welcome Back</h2>
+                    <p>Please enter your details to sign in to your account.</p>
+                </div>
+
+                <!-- Django Messages / Alert Box -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert-message {{ message.tags }}">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Alert Message Box (Client-side JS toggle) -->
+                <div id="alertBox" class="alert-message hidden">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="alertText">Invalid email or password.</span>
+                </div>
+
+                <!-- Social Login Options -->
+                <div class="social-login-wrapper">
+                    <button type="button" class="btn-social btn-google">
+                        <i class="fa-brands fa-google"></i>
+                        <span>Sign in with Google</span>
+                    </button>
+                    <button type="button" class="btn-social btn-apple">
+                        <i class="fa-brands fa-apple"></i>
+                        <span>Sign in with Apple</span>
+                    </button>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span>or continue with email</span>
+                </div>
+
+                <!-- Main Login Form -->
+                  <form id="registerForm" class="login-form" action="{% url 'accounts:login' %}" method="POST" novalidate>
+                    {% csrf_token %}
+                    
+                    <!-- Email Input Group -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="name@example.com" 
+                                required
+                                autocomplete="email"
+                            >
+                        </div>
+                        <span class="error-text" id="emailError"></span>
+                    </div>
+
+                    <!-- Password Input Group -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="#" class="forgot-password-link">Forgot password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="••••••••" 
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" id="togglePassword" class="password-toggle-btn" aria-label="Toggle password visibility">
+                                <i class="fa-regular fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                        <span class="error-text" id="passwordError"></span>
+                    </div>
+
+                    <!-- Form Controls (Remember Me) -->
+                    <div class="form-controls">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">Keep me logged in on this device</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <span class="btn-text">Sign In</span>
+                        <i class="fa-solid fa-arrow-right btn-icon"></i>
+                    </button>
+
+                </form>
+
+                <!-- Card Footer / Registration Link -->
+                <div class="card-footer">
+                    <p>Don't have an account? <a href="{% url 'accounts:register' %}" class="register-link">Create an account</a></p>
+                </div>
+
+                <!-- Security Trust Badges -->
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>256-Bit SSL Encryption</span>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Fast & Secure Checkout</span>
+                    </div>
+                </div>
+
             </div>
+        </main>
 
-            <button type="submit" class="btn-submit">Login</button>
-        </form>
+        <!-- Site Footer -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <p>&copy; 2026 JuxStores Inc. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </footer>
 
-        <p class="auth-footer">
-            Don't have an account?
-            <a href="{% url 'accounts:register' %}" class="auth-link">Register here</a>
-        </p>
-
-        {% if messages %}
-            <ul class="message-list">
-                {% for message in messages %}
-                    <li class="message-item">{{ message }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
     </div>
-</div>
-{% endblock %}
+
+    <!-- External JavaScript File -->
+    <script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>

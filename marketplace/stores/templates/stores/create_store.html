@@ -1,8 +1,174 @@
-<h2>Create your store</h2>
+{% extends 'core/base.html' %}
 
-<form method="POST">
-    {% csrf_token %}
-    <label>Store Name</label>
-    <input type="text" name="name" required>
-    <button type="submit">Create Store</button>
-</form>
+{% block content %}
+<style>
+    .store-container {
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .store-card {
+        width: 100%;
+        max-width: 550px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        border: 1px solid #e5e7eb;
+    }
+
+    .store-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .store-icon {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .store-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 10px;
+    }
+
+    .store-subtitle {
+        color: #6b7280;
+        line-height: 1.6;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #d1d5db;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.25s ease;
+        box-sizing: border-box;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    }
+
+    /* Future logo upload placeholder */
+    .upload-placeholder {
+        border: 2px dashed #d1d5db;
+        border-radius: 14px;
+        padding: 30px;
+        text-align: center;
+        margin-bottom: 25px;
+        background: #f9fafb;
+    }
+
+    .upload-placeholder h4 {
+        margin-bottom: 8px;
+        color: #374151;
+    }
+
+    .upload-placeholder p {
+        color: #6b7280;
+        font-size: .9rem;
+    }
+
+    .btn-create {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: #2563eb;
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .btn-create:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .tips-box {
+        margin-top: 25px;
+        padding: 15px;
+        background: #eff6ff;
+        border-radius: 12px;
+        color: #1e40af;
+        font-size: .9rem;
+    }
+</style>
+
+<div class="store-container">
+
+    <div class="store-card">
+
+        <div class="store-header">
+
+            <div class="store-icon">
+                🏪
+            </div>
+
+            <h1 class="store-title">
+                Create Your Store
+            </h1>
+
+            <p class="store-subtitle">
+                Launch your online shop and start selling products to customers.
+            </p>
+
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label class="form-label">
+                    Store Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-input"
+                    placeholder="Enter your store name"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="btn-create">
+                Create Store
+            </button>
+
+        </form>
+
+        <div class="tips-box">
+            💡 Choose a memorable store name that customers can easily recognize.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

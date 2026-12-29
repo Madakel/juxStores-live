@@ -1,128 +1,59 @@
 {% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}My Orders | JuxStores{% endblock %}
 
 {% block content %}
-<style>
-    .orders-title {
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 30px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
+<main class="container" style="padding: 2.5rem 1rem; min-height: 80vh;">
+    <h1 style="margin-bottom: 2rem;">My Order History</h1>
 
-    /* Core Container Layout */
-    .orders-container {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        font-family: system-ui, -apple-system, sans-serif;
-        max-width: 800px;
-    }
-
-    /* Individual Order History Card Blueprint */
-    .order-card {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 24px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: all 0.2s ease-in-out;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
-    }
-
-    .order-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-        border-color: #dcdcdc;
-    }
-
-    .order-info {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .order-number {
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: #1a1a1a;
-    }
-
-    /* Action Interactive Link Element */
-    .btn-detail {
-        display: inline-block;
-        padding: 10px 20px;
-        background-color: #f1f3f5;
-        color: #495057;
-        text-decoration: none;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .btn-detail:hover {
-        background-color: #007bff;
-        color: #ffffff;
-    }
-
-    /* Empty State fallback container card */
-    .empty-orders {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 50px 30px;
-        text-align: center;
-        max-width: 500px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-
-    .empty-orders p {
-        color: #666666;
-        font-size: 1.1rem;
-        margin-bottom: 20px;
-    }
-
-    .btn-shop {
-        display: inline-block;
-        background-color: #007bff;
-        color: #ffffff;
-        text-decoration: none;
-        padding: 12px 24px;
-        border-radius: 6px;
-        font-weight: 600;
-        transition: background-color 0.2s;
-    }
-
-    .btn-shop:hover {
-        background-color: #0056b3;
-    }
-</style>
-
-<h2 class="orders-title">Your Orders</h2>
-
-<div class="orders-container">
-    {% for order in orders %}
-        <div class="order-card">
-            <div class="order-info">
-                <span class="order-number">Order #{{ order.id }}</span>
-                <!-- Tip: If your Order model has dates or pricing, you can print them here: -->
-                <!-- <span class="order-meta">Placed on: {{ order.created_at|date:"F d, Y" }} | Total: ${{ order.total_price }}</span> -->
-            </div>
+    {% if orders %}
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        {% for order in orders %}
+        <div style="background: var(--cart-card-bg, #fff); border: 1px solid var(--cart-border, #e2e8f0); border-radius: 12px; padding: 1.5rem;">
             
-            <a href="{% url 'orders:order_detail' order.id %}" class="btn-detail">
-                View Details
-            </a>
-        </div>
-    {% empty %}
-        <!-- Clean interface block shown when users have never made a purchase -->
-        <div class="empty-orders">
-            <p>You haven't placed any orders yet.</p>
-            <a href="{% url 'products:product_list' %}" class="btn-shop">Explore Products</a>
-        </div>
-    {% endfor %}
-</div>
+            <!-- Order Header Bar -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--cart-border, #e2e8f0); padding-bottom: 1rem; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <strong style="font-size: 1.1rem; display: block;">Order #{{ order.id }}</strong>
+                    <span style="font-size: 0.85rem; color: var(--cart-text-secondary, #64748b);">Placed on {{ order.created_at|date:"N j, Y, P" }}</span>
+                </div>
+                <div>
+                    <span style="padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 600; background: rgba(79, 70, 229, 0.1); color: var(--cart-accent, #4f46e5); text-transform: capitalize;">
+                        {{ order.status }}
+                    </span>
+                </div>
+            </div>
 
+            <!-- Purchased Items Breakdown -->
+            <div style="margin-bottom: 1rem;">
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                    {% for item in order.items.all %}
+                    <li style="display: flex; justify-content: space-between; font-size: 0.95rem;">
+                        <span>{{ item.quantity }}x {{ item.product_name }}</span>
+                        <span>${{ item.get_cost|floatformat:2 }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Order Footer -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--cart-border, #e2e8f0); padding-top: 1rem;">
+                <span style="font-size: 1.1rem; font-weight: 700;">Total: ${{ order.grand_total|floatformat:2 }}</span>
+                <span style="font-size: 0.9rem; color: var(--cart-text-secondary, #64748b);">Payment: {{ order.payment_status|title }}</span>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div style="text-align: center; padding: 4rem 1rem; background: var(--cart-card-bg, #fff); border-radius: 12px; border: 1px solid var(--cart-border, #e2e8f0);">
+        <i class="fa-solid fa-box-open" style="font-size: 3rem; color: var(--cart-text-secondary, #94a3b8); margin-bottom: 1rem;"></i>
+        <h2>No Orders Found</h2>
+        <p style="color: var(--cart-text-secondary, #64748b); margin-bottom: 1.5rem;">You haven't placed any orders yet using this account.</p>
+        <a href="{% url 'products:product_list' %}" class="btn-primary" style="padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none;">Start Shopping</a>
+    </div>
+    {% endif %}
+</main>
 {% endblock %}

@@ -5,58 +5,66 @@ from django.db import models
 from stores.models import Store
 from django.db import models
 from django.conf import settings
+from django.core.validators import MinValueValidator, MaxValueValidator
+from django.utils.text import slugify
+
 
 
 
 class Category(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, null=True, blank=True, unique=True)
 
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
+    class Meta:
+        verbose_name_plural = 'Categories'
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
 
 
 class Product(models.Model):
-
-    name = models.CharField(max_length=200)
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True, related_name='products')
+    name = models.CharField(max_length=255)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    #stock_quantity = models.IntegerField()
-    image = models.ImageField(upload_to='products/', blank=True)
-
-    store = models.ForeignKey(Store, on_delete=models.CASCADE)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
-
-    created_at = models.DateTimeField(auto_now_add=True)
+    image = models.ImageField(upload_to='products/', blank=True, null=True)  # <-- Add this line
+    
 
     def __str__(self):
         return self.name
+
+    @property
     def average_rating(self):
+        """Calculates the average star rating for this product."""
         reviews = self.reviews.all()
         if reviews.exists():
             return round(sum(r.rating for r in reviews) / reviews.count(), 1)
-        return 0
-    
+        return 0.0
 
-User = settings.AUTH_USER_MODEL
+    @property
+    def review_count(self):
+        """Returns total number of reviews."""
+        return self.reviews.count()
+
 
 class Review(models.Model):
-    product = models.ForeignKey('Product', on_delete=models.CASCADE, related_name='reviews')
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    
-    rating = models.IntegerField(choices=[
-        (1, '1 Star'),
-        (2, '2 Stars'),
-        (3, '3 Stars'),
-        (4, '4 Stars'),
-        (5, '5 Stars'),
-    ])
-
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reviews')
+    rating = models.IntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+        help_text="Rating must be between 1 and 5 stars"
+    )
     comment = models.TextField(blank=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        unique_together = ('product', 'user')
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.user} - {self.product.name} ({self.rating}★)"
 

@@ -1,0 +1,194 @@
+/* ==========================================================================
+   DESIGN TOKENS & THEMING (Light & Dark Mode)
+   ========================================================================== */
+:root {
+    --order-list-bg: #f8fafc;
+    --order-list-card-bg: #ffffff;
+    --order-list-border: #e2e8f0;
+    --order-list-text-primary: #0f172a;
+    --order-list-text-secondary: #64748b;
+    --order-list-accent: #4f46e5;
+    --order-list-accent-hover: #4338ca;
+    --order-list-accent-light: rgba(79, 70, 229, 0.1);
+    
+    /* Status Badge Colors */
+    --status-delivered-bg: rgba(16, 185, 129, 0.12);
+    --status-delivered-text: #10b981;
+    --status-pending-bg: rgba(245, 158, 11, 0.12);
+    --status-pending-text: #f59e0b;
+    --status-cancelled-bg: rgba(239, 68, 68, 0.12);
+    --status-cancelled-text: #ef4444;
+    
+    --order-list-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    --order-list-radius: 12px;
+    --order-list-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Theme Overrides */
+[data-theme="dark"], 
+/* Dark Mode Theme Overrides */
+[data-theme="dark"] {
+    --order-list-bg: #0f172a;
+    --order-list-card-bg: #1e293b;
+    --order-list-border: #334155;
+    --order-list-text-primary: #f8fafc;
+    --order-list-text-secondary: #94a3b8;
+    --order-list-accent: #6366f1;
+    --order-list-accent-hover: #818cf8;
+    --order-list-accent-light: rgba(99, 102, 241, 0.18);
+    --order-list-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* System Dark Mode Fallback */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --order-list-bg: #0f172a;
+        --order-list-card-bg: #1e293b;
+        --order-list-border: #334155;
+        --order-list-text-primary: #f8fafc;
+        --order-list-text-secondary: #94a3b8;
+        --order-list-accent: #6366f1;
+        --order-list-accent-hover: #818cf8;
+        --order-list-accent-light: rgba(99, 102, 241, 0.18);
+        --order-list-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ==========================================================================
+   TABLE CONTAINER & STYLES
+   ========================================================================== */
+.order-list-container {
+    background-color: var(--order-list-card-bg);
+    border: 1px solid var(--order-list-border);
+    border-radius: var(--order-list-radius);
+    box-shadow: var(--order-list-shadow);
+    overflow: hidden;
+    transition: var(--order-list-transition);
+}
+
+.order-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.order-history-table th {
+    background-color: rgba(0, 0, 0, 0.02);
+    color: var(--order-list-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid var(--order-list-border);
+}
+
+[data-theme="dark"] .order-history-table th {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.order-history-table td {
+    padding: 1.1rem 1.25rem;
+    color: var(--order-list-text-primary);
+    border-bottom: 1px solid var(--order-list-border);
+    font-size: 0.95rem;
+    vertical-align: middle;
+    transition: var(--order-list-transition);
+}
+
+.order-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.order-history-table tbody tr:hover td {
+    background-color: var(--order-list-accent-light);
+}
+
+/* ==========================================================================
+   STATUS BADGES & BUTTONS
+   ========================================================================== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.delivered {
+    background-color: var(--status-delivered-bg);
+    color: var(--status-delivered-text);
+}
+
+.status-badge.pending,
+.status-badge.processing {
+    background-color: var(--status-pending-bg);
+    color: var(--status-pending-text);
+}
+
+.status-badge.cancelled {
+    background-color: var(--status-cancelled-bg);
+    color: var(--status-cancelled-text);
+}
+
+.btn-view-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--order-list-accent);
+    color: #ffffff !important;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--order-list-transition);
+}
+
+.btn-view-order:hover {
+    background-color: var(--order-list-accent-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE VIEW (CARD CONVERSION)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .order-history-table, 
+    .order-history-table thead, 
+    .order-history-table tbody, 
+    .order-history-table th, 
+    .order-history-table td, 
+    .order-history-table tr {
+        display: block;
+    }
+
+    .order-history-table thead {
+        display: none; /* Hide headers on mobile */
+    }
+
+    .order-history-table tr {
+        border-bottom: 1px solid var(--order-list-border);
+        padding: 1rem;
+    }
+
+    .order-history-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 0;
+        border: none;
+        text-align: right;
+    }
+
+    .order-history-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--order-list-text-secondary);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+    }
+}

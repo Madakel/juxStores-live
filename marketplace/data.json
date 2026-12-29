@@ -1,0 +1,962 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Michael",
+    "permissions": [
+      21,
+      22,
+      23,
+      24,
+      1,
+      2,
+      3,
+      4,
+      9,
+      10,
+      11,
+      12,
+      5,
+      6,
+      7,
+      8,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      13,
+      14,
+      15,
+      16,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      17,
+      18,
+      19,
+      20,
+      25,
+      26,
+      27,
+      28
+    ]
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$vBTNlGPgXigjKwwGeWCO0t$uklmzLJmHCu9B71aXTUZpZwwx66E5fJIacmy29vAV68=",
+    "last_login": "2026-08-24T09:52:38.257Z",
+    "is_superuser": true,
+    "username": "Chiemela",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-24T09:51:36.405Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "mikelj53",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Michael",
+    "first_name": "",
+    "last_name": "",
+    "email": "mole9086@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-24T10:28:17Z",
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "mikelj53",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Victor",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T13:07:07Z",
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "mikelj53",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Bekky",
+    "first_name": "",
+    "last_name": "",
+    "email": "Jodan9086@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T13:17:43Z",
+    "role": "vendor",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "Lasisi Footwears",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Lasisi",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T14:00:56Z",
+    "role": "vendor",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "mikelj53",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Temi",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-25T14:16:18Z",
+    "role": "vendor",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$E0DuHVlhRzPYLRuK0BbAy4$6+e3F2ZEN3uYlZgUOCvKRgdOkGNIibJlRnG7dUszZlE=",
+    "last_login": "2026-10-19T11:52:26.256Z",
+    "is_superuser": false,
+    "username": "molecalista@gmail.com",
+    "first_name": "",
+    "last_name": "",
+    "email": "molecalista@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-19T11:51:26.983Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$zGtFnSJY6Pr80YGekxDlj0$D3ouG3Sjl/a8eQj8YECizpWvmdko5KBAFHQBRnyFtF0=",
+    "last_login": "2026-11-13T18:09:00.840Z",
+    "is_superuser": false,
+    "username": "michaeljodanBTC@gmail.com",
+    "first_name": "",
+    "last_name": "",
+    "email": "michaeljodanBTC@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-13T18:08:10.370Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$UBqn7sAu4lX1mSoEZHAxsf$XVkpI+XpIjy6ae6JVoGereTcAM0YkWUjBubu47aTYY0=",
+    "last_login": "2026-12-08T23:12:40.337Z",
+    "is_superuser": true,
+    "username": "Emmanuel",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-08T23:10:51.083Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$rFlHkbM5ohbzVSEtVYNi34$hZPFeq1vFYAGmi4anM4sKBBbQ86nVmZSS1hsourMqeU=",
+    "last_login": "2026-12-09T06:09:16.456Z",
+    "is_superuser": true,
+    "username": "VICTOR",
+    "first_name": "",
+    "last_name": "",
+    "email": "jodan9086@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-09T06:08:52.490Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$2ElnQHABW2fVb10KkGzXth$65SE8lVqkjuBk9yetIAlQ2oCpAyrTzMjLRupQ1HINrc=",
+    "last_login": "2026-12-24T22:41:53.685Z",
+    "is_superuser": false,
+    "username": "willy@gmail.com",
+    "first_name": "",
+    "last_name": "",
+    "email": "willy@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-21T22:58:51.218Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$NX2vt9jAbR9G8AMu3gXCtu$qss/fm7RSlnXzcnwGbjrlgFFRyqgQF2vlvjUx2vPi9w=",
+    "last_login": "2026-12-28T11:38:06.002Z",
+    "is_superuser": false,
+    "username": "victormole@gmail.com",
+    "first_name": "",
+    "last_name": "",
+    "email": "victormole@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-28T09:48:30.788Z",
+    "role": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 1,
+  "fields": {
+    "name": "Mac Artworks",
+    "description": "Modern arts",
+    "logo": "store_logos/M.jpg",
+    "owner": 1,
+    "approved": true,
+    "created_at": "2026-08-24T10:04:10.351Z"
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 2,
+  "fields": {
+    "name": "Michael Machineries",
+    "description": "Good cars at affordable prices",
+    "logo": "store_logos/1c2afd5df5bc136bfbae9ce51386cd5f.jpg",
+    "owner": 2,
+    "approved": true,
+    "created_at": "2026-08-24T10:31:45.110Z"
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 3,
+  "fields": {
+    "name": "Vic's Phone Accessories",
+    "description": "Different phones of different values",
+    "logo": "store_logos/kuda_bank.png",
+    "owner": 3,
+    "approved": true,
+    "created_at": "2026-08-25T13:10:31.683Z"
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 4,
+  "fields": {
+    "name": "Bekky's Food",
+    "description": "Sales of delicious and tasty foods",
+    "logo": "store_logos/Artboard_1-100.jpg",
+    "owner": 4,
+    "approved": true,
+    "created_at": "2026-08-25T13:19:36.060Z"
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 5,
+  "fields": {
+    "name": "Lasisi Footwears",
+    "description": "Best Selling Footwears of all time",
+    "logo": "store_logos/adidas.jpg",
+    "owner": 5,
+    "approved": true,
+    "created_at": "2026-08-25T14:03:10.839Z"
+  }
+},
+{
+  "model": "stores.store",
+  "pk": 6,
+  "fields": {
+    "name": "Temi Female Wears",
+    "description": ".....",
+    "logo": "store_logos/jiji.png",
+    "owner": 6,
+    "approved": true,
+    "created_at": "2026-08-25T14:19:11.719Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "name": "Artworks",
+    "slug": "artworks"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "name": "Cars",
+    "slug": "cars"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 3,
+  "fields": {
+    "name": "Phone Accessories",
+    "slug": "phone-accessories"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 4,
+  "fields": {
+    "name": "Foods and Fruits",
+    "slug": "foods-and-fruits"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 5,
+  "fields": {
+    "name": "Female Footwears",
+    "slug": "female-footwears"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 6,
+  "fields": {
+    "name": "Female Wears",
+    "slug": "female-wears"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 7,
+  "fields": {
+    "name": "Accessories",
+    "slug": "accessories"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Tangiro",
+    "description": "Artworks",
+    "price": "800000.00",
+    "image": "products/Tangiro_20nVD6S.png"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "name": "Lamborghinni Urus",
+    "description": "A modern and reliable machinery",
+    "price": "9000000.00",
+    "image": "products/magnific_a-bright-yellow-lamborghi_s7ys6mjl8e.png"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Satoru Gojo",
+    "description": "Artwork",
+    "price": "900000.00",
+    "image": "products/Artboard_6.png"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 1,
+    "name": "Orion",
+    "description": "The Art of Firepower",
+    "price": "800000.00",
+    "image": "products/Screenshot_2026-08-24_191608.png"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "category": 2,
+    "name": "Porsche",
+    "description": "A modern Automobile machinery",
+    "price": "5000000.00",
+    "image": "products/V_Boot.webp"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "category": 3,
+    "name": "Tecno Spark 50",
+    "description": "A Phone Suitable For Your Needs",
+    "price": "250000.00",
+    "image": "products/phone.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "category": 3,
+    "name": "Iphone 13 Promax",
+    "description": "The released and modified one.",
+    "price": "830000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_9.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 8,
+  "fields": {
+    "category": 3,
+    "name": "Iphone 17 Pro",
+    "description": "The new released",
+    "price": "1200000.00",
+    "image": "products/images_6.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "category": 4,
+    "name": "Pizza",
+    "description": "From Rome Indeed",
+    "price": "46000.00",
+    "image": "products/images_4.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "category": 4,
+    "name": "Carrots",
+    "description": "Fresh from Farms",
+    "price": "350.00",
+    "image": "products/carrot.jpg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 11,
+  "fields": {
+    "category": 4,
+    "name": "Apples",
+    "description": "freshly harvested",
+    "price": "790.00",
+    "image": "products/images_3.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 12,
+  "fields": {
+    "category": 5,
+    "name": "Adidas Shoes",
+    "description": "Nice",
+    "price": "76000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_3.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 13,
+  "fields": {
+    "category": 5,
+    "name": "Nike Shoes",
+    "description": "....",
+    "price": "87000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 14,
+  "fields": {
+    "category": 5,
+    "name": "Sandals",
+    "description": "......",
+    "price": "34000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_4.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 15,
+  "fields": {
+    "category": 5,
+    "name": "Female Shoes",
+    "description": ".....",
+    "price": "62000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_1.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 16,
+  "fields": {
+    "category": 5,
+    "name": "Female Senator Shoes",
+    "description": ".....",
+    "price": "30000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_2.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 17,
+  "fields": {
+    "category": 6,
+    "name": "A pair of Female Jeans",
+    "description": ".....",
+    "price": "17000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_8.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 18,
+  "fields": {
+    "category": 6,
+    "name": "Zara T-shirts",
+    "description": ".....",
+    "price": "22000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_10.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 19,
+  "fields": {
+    "category": 6,
+    "name": "Baggy Clothes",
+    "description": ".....",
+    "price": "34000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_5.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 20,
+  "fields": {
+    "category": 6,
+    "name": "Dera Up and Down",
+    "description": "Twin up and down",
+    "price": "65000.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_6.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 21,
+  "fields": {
+    "category": 6,
+    "name": "A skirt",
+    "description": ".....",
+    "price": "6700.00",
+    "image": "products/WhatsApp_Image_2026-06-22_at_12.31.43_PM_7.jpeg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 22,
+  "fields": {
+    "category": 1,
+    "name": "Kamado Digital Drawn",
+    "description": ".....",
+    "price": "650000.01",
+    "image": "products/1000001654.jpg"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 23,
+  "fields": {
+    "category": 7,
+    "name": "Lifestyle",
+    "description": "Unisex Wears",
+    "price": "27000.00",
+    "image": "products/Kangol_Tropic_504_Ventair_Flat_Cap_-_Butter_Yellow.jpg"
+  }
+},
+{
+  "model": "cart.cart",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "created_at": "2026-08-25T14:18:40.499Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "full_name": "Jodan Mole",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 david olosho street",
+    "city": "Lagos",
+    "postal_code": "",
+    "subtotal": "0.00",
+    "shipping_fee": "10.00",
+    "tax": "0.00",
+    "total_price": "10.00",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "status": "pending",
+    "created_at": "2026-08-24T10:07:03.396Z",
+    "updated_at": "2026-08-24T10:07:03.396Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "full_name": "Jodan Mole",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 david olosho street",
+    "city": "Lagos",
+    "postal_code": "",
+    "subtotal": "0.00",
+    "shipping_fee": "10.00",
+    "tax": "0.00",
+    "total_price": "10.00",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "status": "pending",
+    "created_at": "2026-08-24T10:13:58.968Z",
+    "updated_at": "2026-08-24T10:13:58.968Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 3,
+  "fields": {
+    "user": 1,
+    "full_name": "Jodan Mole",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 david olosho street",
+    "city": "lagos",
+    "postal_code": "",
+    "subtotal": "0.00",
+    "shipping_fee": "10.00",
+    "tax": "0.00",
+    "total_price": "10.00",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "status": "pending",
+    "created_at": "2026-08-24T10:39:59.931Z",
+    "updated_at": "2026-08-24T10:39:59.931Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 4,
+  "fields": {
+    "user": 1,
+    "full_name": "Jodan Mole",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 david olosho street",
+    "city": "lagos",
+    "postal_code": "",
+    "subtotal": "1200000.00",
+    "shipping_fee": "100000.00",
+    "tax": "5400.00",
+    "total_price": "1400000.00",
+    "payment_method": "cod",
+    "payment_status": "paid",
+    "status": "delivered",
+    "created_at": "2026-08-24T18:22:49.972Z",
+    "updated_at": "2026-08-25T18:18:11.102Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 5,
+  "fields": {
+    "user": 1,
+    "full_name": "Jodan Mole",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 David Olosho Street",
+    "city": "Lagos",
+    "postal_code": "",
+    "subtotal": "0.00",
+    "shipping_fee": "10.00",
+    "tax": "0.00",
+    "total_price": "10.00",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "status": "pending",
+    "created_at": "2026-08-25T14:31:02.927Z",
+    "updated_at": "2026-08-25T14:31:02.927Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 6,
+  "fields": {
+    "user": 2,
+    "full_name": "Mole MIchael",
+    "email": "jodan9086@gmail.com",
+    "address": "N0 70 david olosho street",
+    "city": "Lagos",
+    "postal_code": "79986",
+    "subtotal": "8000000.00",
+    "shipping_fee": "85000.00",
+    "tax": "6200.00",
+    "total_price": "13000000.00",
+    "payment_method": "card",
+    "payment_status": "paid",
+    "status": "processing",
+    "created_at": "2026-08-25T18:16:55.183Z",
+    "updated_at": "2026-08-25T18:16:55.183Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 7,
+  "fields": {
+    "user": 2,
+    "full_name": "Mole Somtochukwu Michael",
+    "email": "jodan9086@gmail.com",
+    "address": "No 70 david olosho street",
+    "city": "Lagos",
+    "postal_code": "678905",
+    "subtotal": "1000000.00",
+    "shipping_fee": "2000.00",
+    "tax": "4500.00",
+    "total_price": "10004700.00",
+    "payment_method": "card",
+    "payment_status": "paid",
+    "status": "pending",
+    "created_at": "2026-12-10T22:41:01.693Z",
+    "updated_at": "2026-12-10T22:41:01.693Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 8,
+  "fields": {
+    "user": 11,
+    "full_name": "Michael Jodan",
+    "email": "willy@gmail.com",
+    "address": "No 70 daid olosho street",
+    "city": "Isheri oshun/ lagos",
+    "postal_code": "100266",
+    "subtotal": "0.00",
+    "shipping_fee": "10.00",
+    "tax": "0.00",
+    "total_price": "10.00",
+    "payment_method": "cod",
+    "payment_status": "unpaid",
+    "status": "pending",
+    "created_at": "2026-12-28T13:10:03.154Z",
+    "updated_at": "2026-12-28T13:10:03.155Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 1,
+    "product_name": "Product 1",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 2,
+    "product": 1,
+    "product_name": "Product 1",
+    "price": "0.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": 3,
+    "product": 1,
+    "product_name": "Product 1",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 4,
+  "fields": {
+    "order": 3,
+    "product": 2,
+    "product_name": "Product 2",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 5,
+  "fields": {
+    "order": 4,
+    "product": 4,
+    "product_name": "Product 4",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 6,
+  "fields": {
+    "order": 5,
+    "product": 22,
+    "product_name": "Product 22",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 7,
+  "fields": {
+    "order": 8,
+    "product": 7,
+    "product_name": "Product 7",
+    "price": "0.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 8,
+  "fields": {
+    "order": 8,
+    "product": 11,
+    "product_name": "Product 11",
+    "price": "0.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 9,
+  "fields": {
+    "order": 8,
+    "product": 3,
+    "product_name": "Product 3",
+    "price": "0.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 10,
+  "fields": {
+    "order": 8,
+    "product": 1,
+    "product_name": "Product 1",
+    "price": "0.00",
+    "quantity": 1
+  }
+}
+]

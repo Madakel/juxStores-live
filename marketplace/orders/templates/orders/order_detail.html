@@ -1,149 +1,191 @@
+
 {% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Order #{{ order.id }} Details | JuxStores{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/order_detail.css' %}">
+{% endblock %}
 
 {% block content %}
-<style>
-    .order-detail-container {
-        max-width: 800px;
-        margin: 0 auto;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    /* Header & Status Section */
-    .order-header-card {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        padding: 24px 30px;
-        border-radius: 12px;
-        margin-bottom: 25px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.01);
-    }
-
-    .order-title {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin: 0;
-    }
-
-    /* Dynamic Status Badge Colors */
-    .status-badge {
-        display: inline-block;
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        background-color: #e3f2fd;
-        color: #0d47a1;
-        border: 1px solid #bbdefb;
-    }
-
-    /* Invoice Items Card */
-    .receipt-card {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 30px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
-        margin-bottom: 25px;
-    }
-
-    .receipt-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #4a4a4a;
-        margin-bottom: 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #eaeaea;
-    }
-
-    .receipt-item-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 0;
-        border-bottom: 1px solid #f6f6f6;
-    }
-
-    .receipt-item-row:last-child {
-        border-bottom: none;
-    }
-
-    .item-name {
-        font-weight: 600;
-        color: #1a1a1a;
-        font-size: 1.05rem;
-    }
-
-    .item-qty {
-        color: #666666;
-        font-size: 0.95rem;
-        background-color: #f1f3f5;
-        padding: 4px 10px;
-        border-radius: 4px;
-        font-weight: 500;
-    }
-
-    /* Navigation Action Utilities */
-    .actions-row {
-        display: flex;
-        gap: 15px;
-        margin-top: 20px;
-    }
-
-    .btn-back {
-        display: inline-block;
-        padding: 12px 24px;
-        background-color: #f1f3f5;
-        color: #495057;
-        text-decoration: none;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .btn-back:hover {
-        background-color: #e2e6ea;
-    }
-</style>
-
-<div class="order-detail-container">
-    
-    <!-- Top Action Card: Identifiers and Status Indicators -->
-    <div class="order-header-card">
-        <h2 class="order-title">Order #{{ order.id }}</h2>
-        <span class="status-badge">
-            {{ order.status }}
-        </span>
-    </div>
-
-    <!-- Core Receipt Details Container -->
-    <div class="receipt-card">
-        <h3 class="receipt-title">Items Ordered</h3>
+<main class="order-detail-wrapper">
+    <div class="od-container">
         
-        {% for item in order.items.all %}
-            <div class="receipt-item-row">
-                <span class="item-name">{{ item.product.name }}</span>
-                <span class="item-qty">Qty: {{ item.quantity }}</span>
-                <!-- Optional: If your item model tracks a calculated subtotal price point, -->
-                <!-- you can add it here: <span style="font-weight: 600;">${{ item.price }}</span> -->
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb-nav" aria-label="breadcrumb">
+            <ol class="od-breadcrumb-list">
+                <li><a href="{% url 'core:customer_home' %}" class="od-breadcrumb-link">Home</a> /</li>
+                <li><a href="{% url 'orders:order_list' %}" class="od-breadcrumb-link">My Orders</a> /</li>
+                <li aria-current="page">Order #{{ order.id }}</li>
+            </ol>
+        </nav>
+
+        <!-- Page Action Header -->
+        <div class="od-header-bar">
+            <div>
+                <h1 class="od-page-title">Order #{{ order.id }}</h1>
+                <p class="od-page-subtitle">Placed on {{ order.created_at|date:"F j, Y \a\t g:i A" }}</p>
             </div>
-        {% empty %}
-            <p style="color: #888888; font-style: italic;">No items found in this order reference.</p>
-        {% endfor %}
-    </div>
 
-    <!-- Layout Navigation Row -->
-    <div class="actions-row">
-        <a href="{% url 'orders:order_list' %}" class="btn-back">
-            &larr; Back to My Orders
-        </a>
-    </div>
+            <div class="btn-action-bar">
+                <button onclick="window.print();" class="btn-print">
+                    <i class="fa-solid fa-print"></i> Print Invoice
+                </button>
+                <a href="{% url 'core:customer_home' %}" class="btn-back">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Shop
+                </a>
+            </div>
+        </div>
 
-</div>
+        <!-- Fulfillment Progress Stepper -->
+        <div class="od-card">
+            <h2 class="od-card-title">Order Tracker</h2>
+            
+            <div class="stepper-container">
+                <div class="stepper-progress-bar"></div>
+
+                <div class="stepper-step {% if order.status == 'pending' %}active{% else %}completed{% endif %}">
+                    <div class="stepper-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <span class="stepper-label">Placed</span>
+                </div>
+
+                <div class="stepper-step {% if order.status == 'processing' %}active{% elif order.status == 'shipped' or order.status == 'delivered' %}completed{% endif %}">
+                    <div class="stepper-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <span class="stepper-label">Processing</span>
+                </div>
+
+                <div class="stepper-step {% if order.status == 'shipped' %}active{% elif order.status == 'delivered' %}completed{% endif %}">
+                    <div class="stepper-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <span class="stepper-label">Shipped</span>
+                </div>
+
+                <div class="stepper-step {% if order.status == 'delivered' %}completed{% endif %}">
+                    <div class="stepper-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+                    <span class="stepper-label">Delivered</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+            
+            <!-- Itemized Table Card -->
+            <div class="od-card" style="padding: 0; overflow: hidden;">
+                <div class="od-card-header-padded">
+                    <h2 class="od-card-title">Purchased Items</h2>
+                </div>
+                
+                <div class="od-table-wrapper">
+                    <table class="od-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th style="text-align: right;">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                            <tr>
+                                <td>
+                                    <div class="od-item-media">
+                                        {% if item.product and item.product.image %}
+                                            <img src="{{ item.product.image.url }}" alt="{{ item.product_name }}" class="od-item-img">
+                                        {% else %}
+                                            <img src="{% static 'images/placeholder.png' %}" alt="{{ item.product_name }}" class="od-item-img">
+                                        {% endif %}
+                                        <div>
+                                            <strong class="od-item-name">{{ item.product_name }}</strong>
+                                            {% if item.product %}
+                                                <span class="od-item-sku">SKU: #{{ item.product.id }}</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>${{ item.price|floatformat:2 }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td style="text-align: right; font-weight: 700;">${{ item.get_cost|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Shipping, Payment & Financial Breakdown Grid -->
+            <div class="od-details-grid">
+                
+                <!-- Shipping Address Card -->
+                <div class="od-card">
+                    <h3 class="od-card-title" style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-location-dot text-accent"></i> Shipping Address
+                    </h3>
+                    <p class="od-address-text">
+                        <strong style="display: block; font-size: 1rem;">{{ order.full_name }}</strong>
+                        {{ order.address }}<br>
+                        {{ order.city }}{% if order.postal_code %}, {{ order.postal_code }}{% endif %}<br>
+                        <span style="color: var(--od-muted);">Email: {{ order.email }}</span>
+                    </p>
+                </div>
+
+                <!-- Payment Details Card -->
+                <div class="od-card">
+                    <h3 class="od-card-title" style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-credit-card text-accent"></i> Payment Overview
+                    </h3>
+                    <ul class="od-list">
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Payment Method:</span>
+                            <strong style="text-transform: uppercase;">{{ order.payment_method }}</strong>
+                        </li>
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Payment Status:</span>
+                            <strong class="{% if order.payment_status == 'paid' %}text-success{% else %}text-danger{% endif %}">
+                                {{ order.get_payment_status_display }}
+                            </strong>
+                        </li>
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Fulfillment Status:</span>
+                            <strong>{{ order.get_status_display }}</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Financial Totals Summary Card -->
+                <div class="od-card">
+                    <h3 class="od-card-title" style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-calculator text-accent"></i> Order Totals
+                    </h3>
+                    <ul class="od-list">
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Subtotal:</span>
+                            <span>${{ order.subtotal|floatformat:2 }}</span>
+                        </li>
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Shipping Fee:</span>
+                            {% if order.shipping_fee == 0 %}
+                                <span class="text-success" style="font-weight: 600;">FREE</span>
+                            {% else %}
+                                <span>${{ order.shipping_fee|floatformat:2 }}</span>
+                            {% endif %}
+                        </li>
+                        <li class="od-list-item">
+                            <span style="color: var(--od-muted);">Tax:</span>
+                            <span>${{ order.tax|floatformat:2 }}</span>
+                        </li>
+                        <li class="od-list-item-total">
+                            <span>Total_price:</span>
+                            <span class="text-accent">${{ order.total_price|floatformat:2 }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</main>
 {% endblock %}

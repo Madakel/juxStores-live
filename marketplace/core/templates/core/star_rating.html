@@ -1,7 +1,42 @@
-{% for i in "12345" %}
-    {% if forloop.counter <= rating %}
-        <span style="color: gold;">★</span>
-    {% else %}
-        <span style="color: gray;">☆</span>
+{% load static %}
+
+{% comment %}
+  Usage:
+  {% include 'products/star_rating.html' with rating=product.average_rating review_count=product.reviews.count %}
+{% endcomment %}
+
+<div class="star-rating-container" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+    <div class="stars-outer" style="color: #f59e0b; font-size: 0.95rem; display: flex; gap: 0.15rem;">
+        
+        <!-- 5-Star Calculation Loop -->
+        {% with ''|center:5 as range %}
+        {% for _ in range %}
+            {% if forloop.counter <= rating %}
+                <!-- Full Star -->
+                <i class="fa-solid fa-star"></i>
+            {% elif forloop.counter0 < rating and rating < forloop.counter %}
+                <!-- Half Star -->
+                <i class="fa-solid fa-star-half-stroke"></i>
+            {% else %}
+                <!-- Empty Star -->
+                <i class="fa-regular fa-star" style="color: var(--cart-text-secondary, #cbd5e1);"></i>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
+
+    </div>
+
+    <!-- Rating Numerical Score -->
+    {% if rating %}
+        <span class="rating-score" style="font-weight: 700; font-size: 0.85rem; color: var(--cart-text-primary, #0f172a); margin-left: 0.25rem;">
+            {{ rating|floatformat:1 }}
+        </span>
     {% endif %}
-{% endfor %}
+
+    <!-- Total Reviews Count Badge (Optional) -->
+    {% if review_count is not None %}
+        <span class="review-count" style="font-size: 0.8rem; color: var(--cart-text-secondary, #64748b);">
+            ({{ review_count }})
+        </span>
+    {% endif %}
+</div>

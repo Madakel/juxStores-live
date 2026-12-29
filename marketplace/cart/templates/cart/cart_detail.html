@@ -1,236 +1,253 @@
-{% extends "core/base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Jux Stores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+<body>
 
-{% block content %}
-<style>
-    .cart-title {
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 30px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .cart-layout {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 40px;
-        font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    @media (max-width: 992px) {
-        .cart-layout {
-            grid-template-columns: 1fr;
-            gap: 30px;
-        }
-    }
-
-    /* Modern Table Design */
-    .cart-table-container {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 10px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.01);
-        overflow-x: auto;
-    }
-
-    .cart-table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
-    }
-
-    .cart-table th {
-        padding: 16px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #666666;
-        border-bottom: 1px solid #eaeaea;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .cart-table td {
-        padding: 20px 16px;
-        font-size: 1rem;
-        color: #333333;
-        border-bottom: 1px solid #f6f6f6;
-        vertical-align: middle;
-    }
-
-    .cart-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .product-name {
-        font-weight: 600;
-        color: #1a1a1a;
-    }
-
-    /* Utility Delete Button */
-    .btn-remove {
-        color: #e53e3e;
-        text-decoration: none;
-        font-size: 0.9rem;
-        font-weight: 600;
-        padding: 6px 12px;
-        border-radius: 6px;
-        background-color: #fff5f5;
-        border: 1px solid #fed7d7;
-        transition: all 0.2s ease;
-    }
-
-    .btn-remove:hover {
-        background-color: #ffe3e3;
-        color: #c53030;
-    }
-
-    /* Checkout Sidebar Card */
-    .summary-card {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 30px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-        height: fit-content;
-    }
-
-    .summary-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-bottom: 20px;
-        border-bottom: 1px solid #eaeaea;
-        padding-bottom: 12px;
-    }
-
-    .summary-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 25px;
-    }
-
-    .total-label {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #4a4a4a;
-    }
-
-    .total-price {
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: #007bff;
-    }
-
-    .btn-checkout {
-        display: block;
-        width: 100%;
-        text-align: center;
-        background-color: #007bff;
-        color: #ffffff;
-        text-decoration: none;
-        padding: 16px;
-        font-size: 1.05rem;
-        font-weight: 600;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background-color 0.2s, transform 0.2s;
-        box-shadow: 0 4px 14px rgba(0, 123, 255, 0.2);
-    }
-
-    .btn-checkout:hover {
-        background-color: #0056b3;
-        transform: translateY(-2px);
-    }
-
-    /* Empty Cart Layout */
-    .empty-cart {
-        background-color: #ffffff;
-        border: 1px solid #eaeaea;
-        border-radius: 12px;
-        padding: 50px 30px;
-        text-align: center;
-        max-width: 500px;
-        margin: 40px auto;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-
-    .empty-cart p {
-        color: #666666;
-        font-size: 1.1rem;
-        margin-bottom: 20px;
-    }
-
-    .btn-shop {
-        display: inline-block;
-        background-color: #007bff;
-        color: #ffffff;
-        text-decoration: none;
-        padding: 12px 24px;
-        border-radius: 6px;
-        font-weight: 600;
-        transition: background-color 0.2s;
-    }
-
-    .btn-shop:hover {
-        background-color: #0056b3;
-    }
-</style>
-
-<h2 class="cart-title">Your Cart</h2>
-
-{% if cart.items.all %}
-    <div class="cart-layout">
-        <!-- Left Column: Itemised Inventory Feed -->
-        <div class="cart-table-container">
-            <table class="cart-table">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in cart.items.all %}
-                    <tr>
-                        <td class="product-name">{{ item.product.name }}</td>
-                        <td>${{ item.product.price }}</td>
-                        <td>{{ item.quantity }}</td>
-                        <td style="font-weight: 600;">${{ item.subtotal }}</td>
-                        <td>
-                            <a href="{% url 'cart:remove_from_cart' item.id %}" class="btn-remove">
-                                Remove
-                            </a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <!-- Navbar (Matches Welcome & Products Pages) -->
+    <header class="site-navbar">
+        <div class="nav-left">
+            <a href="{% url 'core:welcome' %}" class="brand-logo">Jux Stores</a>
+            <nav class="nav-links">
+                <a href="{% url 'core:welcome' %}">HOME</a>
+                <a href="{% url 'products:product_list' %}">PRODUCTS</a>
+                <a href="{% url 'cart:cart_detail' %}" class="active">CART</a>
+                <a href="{% url 'core:about' %}">ABOUT</a>
+            </nav>
         </div>
 
-        <!-- Right Column: Interactive Financial Summary Panel -->
-        <div class="summary-card">
-            <h3 class="summary-title">Order Summary</h3>
-            <div class="summary-row">
-                <span class="total-label">Estimated Total:</span>
-                <span class="total-price">${{ cart.total_price }}</span>
+        <div class="nav-right">
+            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light/Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:logout' %}" class="nav-btn-outline">LOGOUT</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="nav-btn-solid">LOGIN</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Teal Gradient Cart Hero -->
+    <section class="cart-hero">
+        <div class="hero-inner">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'core:welcome' %}">Home</a>
+                <span>/</span>
+                <span>Shopping Cart</span>
+            </nav>
+            <h1>Shopping Cart <span class="item-count-badge">{{ cart|length|default:"0" }} item{{ cart|length|pluralize }}</span></h1>
+            <p>Review your items, adjust quantities, or apply a promo code before secure checkout.</p>
+        </div>
+    </section>
+
+    <main class="cart-wrapper">
+        {% if cart %}
+            <!-- Free Shipping Progress Bar -->
+            <div class="shipping-banner" id="shipping-banner" data-threshold="50000">
+                <div class="shipping-text">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span id="shipping-message">Add more to unlock <strong>Free Shipping</strong> across Nigeria!</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="shipping-progress"></div>
+                </div>
             </div>
-            <a href="{% url 'orders:checkout' %}" style="text-decoration: none;">
-                <button class="btn-checkout">Proceed to Checkout</button>
-            </a>
-        </div>
-    </div>
 
-{% else %}
-    <!-- Empty Fallback Interface Block -->
-    <div class="empty-cart">
-        <p>Your cart is empty.</p>
-        <a href="{% url 'products:product_list' %}" class="btn-shop">Start Shopping</a>
-    </div>
-{% endif %}
+            <div class="cart-layout">
+                <!-- Left Column: Cart Items -->
+                <section class="cart-items-col">
+                    <div class="cart-card">
+                        <div class="cart-table-head">
+                            <span>Product</span>
+                            <span>Price</span>
+                            <span>Quantity</span>
+                            <span>Total</span>
+                            <span></span>
+                        </div>
 
-{% endblock %}
+                        {% for item in cart_items %}
+                                <article class="cart-item-row" data-price="{{ item.price }}">
+                                    <!-- Product Info -->
+                                    <div class="item-product">
+                                        <div class="item-thumb">
+                                            {% if item.image_url %}
+                                               <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                                            {% else %}
+                                               <i class="fa-solid fa-bag-shopping"></i>
+                                            {% endif %}
+                                        <div class="item-details">
+                                          <a href="{% url 'products:product_detail' item.product_id %}" class="item-name">{{ item.name }}</a>
+                                            <span class="item-sku">SKU: #{{ item.product_id }}</span>
+                                                ```[cite: 2, 3, 4]
+                                        </div>
+                                    </div>
+
+                                    <!-- Unit Price -->
+                                    <div class="item-price">
+                                        ₦{{ item.price|floatformat:2 }}
+                                    </div>
+
+                                    <!-- Quantity Stepper -->
+                                    <div class="item-qty">
+                                        
+                                    <form method="post" action="{% url 'cart:cart_add' item.product_id %}" class="qty-form">
+
+                                            {% csrf_token %}
+                                            <div class="qty-stepper">
+                                                <button type="button" class="qty-btn minus" aria-label="Decrease quantity">−</button>
+                                                <input
+                                                    type="number"
+                                                    name="quantity"
+                                                    value="{{ item.quantity }}"
+                                                    min="1"
+                                                    max="99"
+                                                    class="qty-input"
+                                                >
+                                                <button type="button" class="qty-btn plus" aria-label="Increase quantity">+</button>
+                                            </div>
+                                            <input type="hidden" name="override" value="True">
+                                            <button type="submit" class="btn-update">Update</button>
+                                        </form>
+                                    </div>
+
+                                    <!-- Row Total -->
+                                    <div class="item-total">
+                                        ₦{{ item.total_price|floatformat:2 }}
+                                    </div>
+
+                                    <!-- Remove Button -->
+                             <div class="item-remove">
+                <form method="post" action="{% url 'cart:cart_remove' item.product_id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-remove" title="Remove item" aria-label="Remove item">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </form>
+            </div>
+        </article>
+{% endfor %}
+
+                    <!-- Action Bar -->
+                    <div class="cart-actions-bar">
+                        <a href="{% url 'products:product_list' %}" class="btn-continue">
+                            <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+                        </a>
+                        <button type="button" class="btn-clear" id="btn-clear-hint">
+                            <i class="fa-solid fa-rotate-left"></i> Save for Later
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges (Investor-Ready UI) -->
+                    <div class="trust-grid">
+                        <div class="trust-card">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <div>
+                                <h4>Fast Delivery</h4>
+                                <p>Free shipping on orders over ₦50,000</p>
+                            </div>
+                        </div>
+                        <div class="trust-card">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <div>
+                                <h4>Easy Returns</h4>
+                                <p>30-day hassle-free return policy</p>
+                            </div>
+                        </div>
+                        <div class="trust-card">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <h4>100% Secure</h4>
+                                <p>Encrypted Stripe &amp; card checkout</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Sticky Order Summary -->
+                <aside class="summary-col">
+                    <div class="summary-card">
+                        <h2>Order Summary</h2>
+
+                        <!-- Promo Code -->
+                        <div class="promo-box">
+                            <label for="promo-input">Have a Promo Code?</label>
+                            <div class="promo-row">
+                                <input type="text" id="promo-input" placeholder="Try JUX10">
+                                <button type="button" id="apply-promo">Apply</button>
+                            </div>
+                            <span class="promo-feedback" id="promo-feedback"></span>
+                        </div>
+
+                        <div class="summary-lines">
+                            <div class="summary-line">
+                                <span>Subtotal</span>
+                                <strong id="summary-subtotal">₦{{ subtotal|default:0|floatformat:2 }}</strong>
+                            </div>
+                            <div class="summary-line" id="discount-row" style="display: none;">
+                                <span>Promo Discount (10%)</span>
+                                <strong class="discount-text" id="summary-discount">-₦0.00</strong>
+                            </div>
+                            <div class="summary-line">
+                                <span>Estimated Shipping</span>
+                                <span id="summary-shipping">Calculated next</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Estimated Tax</span>
+                                <span>Calculated at checkout</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <strong id="summary-total">₦{{ total|default:0|floatformat:2 }}</strong>
+```
+                        </div>
+
+                        
+                            <a href="{% url 'orders:checkout' %}" class="btn-checkout">
+                                Proceed to Checkout <i class="fa-solid fa-lock"></i>
+                            </a>
+
+                        <div class="payment-icons">
+                            <span>We accept:</span>
+                            <div class="icons-row">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <i class="fa-brands fa-cc-mastercard"></i>
+                                <i class="fa-brands fa-cc-stripe"></i>
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        {% else %}
+            <!-- Empty Cart State -->
+            <section class="empty-cart">
+                <div class="empty-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <h2>Your cart is currently empty</h2>
+                <p>Looks like you haven't added anything yet. Explore our latest collections and find something you love.</p>
+                <a href="{% url 'products:product_list' %}" class="btn-checkout empty-btn">
+                    <i class="fa-solid fa-store"></i> Start Shopping
+                </a>
+            </section>
+        {% endif %}
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="cart-toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="{% static 'js/cart.js' %}"></script>
+</body>
+</html>

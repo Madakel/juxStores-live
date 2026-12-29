@@ -1,72 +1,348 @@
-{% extends 'core/base.html' %}
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jux Store — Modern Fashion & Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <!-- Link to your external CSS file -->
+  <link rel="stylesheet" href="{% static 'css/welcome.css' %}">
+</head>
+<body>
 
-{% block content %}
-<style>
-    .welcome-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 60vh;
-        text-align: center;
-        font-family: system-ui, -apple-system, sans-serif;
-        padding: 20px;
-    }
+  <!-- ================= HERO & NAVBAR ================= -->
+  <header class="hero-wrapper">
+    <nav class=""    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo">Jux Stores</a>
+        <ul class="nav-links">
+          <a href="{% url 'products:product_list' %}" class="nav-link">EVERYTHING</a>
+          <a href="{% url 'products:product_list' %}?category=Female Wears" class="nav-link">FEMALE WEARS</a>
+          <a href="{% url 'products:product_list' %}?category=Foods and Fruits" class="nav-link">Foods and Fruits</a>
+          <a href="{% url 'products:product_list' %}?category=Accessories" class="nav-link">Accessories</a>
+          <div class="nav-auth">
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:logout' %}" class="btn-nav-logout">Logout</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn-nav-login">Login</a>
+               <a href="{% url 'accounts:register' %}" class="btn-nav-signup">Sign Up</a>
+            {% endif %}
+        </div>
+        </ul>
+      </div>
 
-    .welcome-title {
-        font-size: 2.5rem;
-        color: #1a1a1a;
-        margin-bottom: 10px;
-    }
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="{% url 'core:about' %}">About</a></li>
+          <li><a href="#footer">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span class="cart-total">₦45,000</span>
+          <a href="#cart" class="cart-btn" aria-label="Shopping Cart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge">4</span>
+          </a>
+          <div class="user-avatar" title="Account">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </div>
+          <!-- Mobile Menu Toggle -->
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">☰</button>
+        </div>
+      </div>
+    </nav>
 
-    .welcome-subtitle {
-        font-size: 1.1rem;
-        color: #666;
-        margin-bottom: 30px;
-    }
-
-    .button-group {
-        display: flex;
-        gap: 15px;
-    }
-
-    .btn {
-        display: inline-block;
-        padding: 12px 30px;
-        font-size: 1rem;
-        font-weight: 600;
-        text-decoration: none;
-        border-radius: 8px;
-        transition: all 0.2s ease-in-out;
-    }
-
-    .btn-primary {
-        background-color: #007bff;
-        color: #ffffff;
-    }
-
-    .btn-primary:hover {
-        background-color: #0056b3;
-    }
-
-    .btn-secondary {
-        background-color: #f8f9fa;
-        color: #333333;
-        border: 1px solid #ddd;
-    }
-
-    .btn-secondary:hover {
-        background-color: #e2e6ea;
-    }
-</style>
-
-<div class="welcome-container">
-    <h1 class="welcome-title">Welcome to Jux Stores</h1>
-    <p class="welcome-subtitle">Your one-stop shop for everything you need. Log in or create an account to start shopping.</p>
-    
-    <div class="button-group">
-        <a href="{% url 'accounts:login' %}" class="btn btn-primary">Login</a>
-        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">Register</a>
+    <!-- Slide-Down Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="products.html">Everything</a>
+      <a href="products.html">Women</a>
+      <a href="products.html">Men</a>
+      <a href="products.html">Accessories</a>
+      <a href="#about">About</a>
+      <a href="#footer">Contact Us</a>
     </div>
-</div>
-{% endblock %}
+
+    <!-- Hero Content -->
+    <<section class="summer-hero" aria-label="Featured seasonal promotion">
+    <div class="rain-layer" id="summer-rain" aria-hidden="true"></div>
+
+    <div class="summer-hero-content">
+        <div class="live-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-offer-text">Live Drop: Up to 30% Off Curated Picks</span>
+        </div>
+
+        <h1 class="summer-headline">
+            <span class="raining-word">Raining Offers</span>
+            <span class="summer-sub">For Hot Summers</span>
+        </h1>
+
+        <p class="summer-copy">
+            Fresh seasonal drops, flash bundles, and fast dispatch across Jux Stores.
+        </p>
+
+        <div class="summer-actions">
+            <a href="{% url 'products:product_list' %}" class="btn-summer-primary">Shop the Drop</a>
+            <div class="drop-timer" id="drop-timer" aria-live="polite">
+                Ends in <strong id="countdown-clock">04:28:19</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- ================= BRAND LOGO STRIP ================= -->
+  <section class="brands-strip">
+    <div class="container brands-grid">
+      <span class="brand-item">LOGOIPSUM</span>
+      <span class="brand-item">VOGUE•CO</span>
+      <span class="brand-item">STUDIO//9</span>
+      <span class="brand-item">AURAWEAR</span>
+      <span class="brand-item">NEXUS</span>
+    </div>
+  </section>
+
+  <!-- ================= 3-COLUMN PROMO CARDS ================= -->
+  <section class="promo-section">
+    <div class="container promo-grid">
+      <div class="promo-card" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80');">
+        <div class="promo-overlay">
+          <h3>20% Off On Tank Tops</h3>
+          <p>Lightweight breathable essentials designed for everyday comfort and style.</p>
+          <a href="products.html" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="promo-card" style="background-image: url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80');">
+        <div class="promo-overlay">
+          <h3>Latest Eyewear For You</h3>
+          <p>Polarized frames and modern silhouettes crafted for sunny days.</p>
+          <a href="products.html" class="btn btn-primary">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="promo-card" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80');">
+        <div class="promo-overlay">
+          <h3>Let's Lorem Suit Up!</h3>
+          <p>Step out in bold footwear and statement pieces built to turn heads.</p>
+          <a href="products.html" class="btn btn-primary">Check Out</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCTS GRID ================= -->
+  <section class="featured-section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <div class="header-divider"></div>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <span class="badge-sale">Sale!</span>
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="DNK Yellow Shoes">
+            <div class="product-actions">
+              <button class="action-btn">Add to Cart</button>
+              <button class="action-btn secondary">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Jux Yellow Shoes</h3>
+            <span class="product-cat">Men</span>
+            <div class="product-price">
+              <span class="old-price">₦35,000</span>
+              <span class="current-price">₦28,000</span>
+            </div>
+            <div class="star-rating">★★★★★</div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80" alt="DNK Blue Shoes">
+            <div class="product-actions">
+              <button class="action-btn">Add to Cart</button>
+              <button class="action-btn secondary">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Jux Blue Shoes</h3>
+            <span class="product-cat">Men</span>
+            <div class="product-price">
+              <span class="current-price">₦32,000 – ₦38,000</span>
+            </div>
+            <div class="color-swatches">
+              <span class="swatch" style="background:#1e6288;"></span>
+              <span class="swatch" style="background:#2d8a68;"></span>
+              <span class="swatch" style="background:#c94a4a;"></span>
+            </div>
+            <div class="star-rating">★★★★☆</div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="Dark Brown Jeans">
+            <div class="product-actions">
+              <button class="action-btn">Add to Cart</button>
+              <button class="action-btn secondary">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Dark Brown Jeans</h3>
+            <span class="product-cat">Men</span>
+            <div class="product-price">
+              <span class="current-price">₦24,500</span>
+            </div>
+            <div class="star-rating">★★★★★</div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <span class="badge-sale">Sale!</span>
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Light Brown Purse">
+            <div class="product-actions">
+              <button class="action-btn">Add to Cart</button>
+              <button class="action-btn secondary">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Light Brown Purse</h3>
+            <span class="product-cat">Accessories</span>
+            <div class="product-price">
+              <span class="old-price">₦29,000</span>
+              <span class="current-price">₦21,500</span>
+            </div>
+            <div class="star-rating">★★★★★</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPECIAL OFFER PARALLAX BANNER ================= -->
+  <section class="special-banner" id="about">
+    <div class="container special-content">
+      <span class="special-tag">Limited Time Offer</span>
+      <h2>Special Edition</h2>
+      <p>Upgrade your wardrobe with our limited-run designer pieces crafted from premium fabrics. Available exclusively online while stocks last.</p>
+      <h4>Buy This T-shirt At 20% Discount, Use Code OFF20</h4>
+      <a href="products.html" class="btn btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- ================= TRUST / VALUE BADGES ================= -->
+  <section class="features-strip">
+    <div class="container features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">🌍</div>
+        <h4>Worldwide Shipping</h4>
+        <p>Fast, reliable delivery straight to your doorstep wherever you are.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">✨</div>
+        <h4>Best Quality</h4>
+        <p>Every item is inspected for durability, comfort, and premium finish.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🏷️</div>
+        <h4>Best Offers</h4>
+        <p>Seasonal discounts and bundle deals across all store categories.</p>
+      </div>
+      <div class="feature-box">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure Payments</h4>
+        <p>100% encrypted checkout supporting cards, bank transfers, and wallets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo dark-logo">Jux Stores</a>
+        <p>The best look anytime, anywhere. Curated fashion and accessories built for modern everyday wear.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Her</h4>
+        <ul>
+          <li><a href="products.html">Women Jeans</a></li>
+          <li><a href="products.html">Tops and Shirts</a></li>
+          <li><a href="products.html">Women Jackets</a></li>
+          <li><a href="products.html">Heels and Flats</a></li>
+          <li><a href="products.html">Women Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Him</h4>
+        <ul>
+          <li><a href="products.html">Men Jeans</a></li>
+          <li><a href="products.html">Men Shirts</a></li>
+          <li><a href="products.html">Men Shoes</a></li>
+          <li><a href="products.html">Men Accessories</a></li>
+          <li><a href="products.html">Men Jackets</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Subscribe</h4>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Your email address..." required />
+          <button type="submit" class="btn btn-dark">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container bottom-flex">
+        <p>Copyright © 2026 Jux Store. Designed & Built for Portfolio.</p>
+       <div class="social-links">
+    <a href="https://www.facebook.com/Michael jodan" target="_blank" rel="noopener noreferrer" class="social-link facebook">
+        <i class="fa-brands fa-facebook-f"></i> Facebook
+    </a>
+
+    <a href="https://wa.me/2348132503563" target="_blank" rel="noopener noreferrer" class="social-link whatsapp">
+        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+
+    <a href="https://www.instagram.com/michael1542819/" target="_blank" rel="noopener noreferrer" class="social-link instagram">
+        <i class="fa-brands fa-instagram"></i> Instagram
+    </a>
+
+    <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="social-link telegram">
+        <i class="fa-brands fa-telegram"></i> Telegram
+    </a>
+       </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Small Script for Mobile Menu Toggle -->
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>

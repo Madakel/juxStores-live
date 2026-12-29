@@ -1,24 +1,154 @@
-{% extends 'core/base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Jux Stores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+</head>
+<body>
 
-{% block content %}
-<h2>Products</h2>
+    <!-- Navbar (Matches Home & About Pages) -->
+    <header class="site-navbar">
+        <div class="nav-left">
+            <a href="{% url 'core:welcome' %}" class="brand-logo">Jux Stores</a>
+            <nav class="nav-links">
+                <a href="{% url 'products:product_list' %}" class="active">EVERYTHING</a>
+                <a href="{% url 'products:product_list' %}?category=Female Wears">WOMEN</a>
+                <a href="{% url 'products:product_list' %}?category=Men">MEN</a>
+                <a href="{% url 'products:product_list' %}?category=Accessories">ACCESSORIES</a>
+            </nav>
+        </div>
 
-{% for product in products %}
-    <div>
-        {% if product.image %}
-            <img src="{{ product.image.url }}" width="100">
-        {% else %}
-            <p>No image available</p>
-        {% endif %}
+        <div class="nav-right">
+            <a href="{% url 'core:about' %}">ABOUT</a>
+            <a href="{% url 'core:welcome' %}#footer">CONTACT US</a>
 
-        <p>
-            <a href="{% url 'products:product_detail' product.id %}">
-                {{ product.name }}
+            <!-- Manual Light / Dark Mode Toggle -->
+            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light/Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <a href="{% url 'cart:cart_detail' %}" class="nav-icon-link" title="Shopping Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
             </a>
-         {% include 'core/star_rating.html' with rating=product.average_rating|floatformat:0 %}        
-        </p>
-    </div>
-{% endfor %}
 
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:logout' %}" class="nav-btn-outline">LOGOUT</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="nav-btn-solid">LOGIN</a>
+            {% endif %}
+        </div>
+    </header>
 
-{% endblock %}
+    <!-- Teal Gradient Catalog Hero -->
+    <section class="catalog-hero">
+        <div class="hero-inner">
+            <span class="hero-eyebrow">NEW SEASON CATALOG</span>
+            <h1>All Products</h1>
+            <p>
+                {% if selected_category %}
+                    Showing curated items in <strong>{{ selected_category }}</strong>.
+                {% else %}
+                    Explore our full collection of curated fashion, tech, artworks, and everyday essentials.
+                {% endif %}
+            </p>
+
+            <!-- Search Bar -->
+            <form method="get" action="{% url 'products:product_list' %}" class="catalog-search">
+                {% if selected_category %}
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                {% endif %}
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ request.GET.q|default:'' }}"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Category Filter Pills -->
+    <section class="filter-section">
+        <div class="filter-pills">
+            <a href="{% url 'products:product_list' %}" class="pill {% if not selected_category %}active{% endif %}">
+                All
+            </a>
+            {% for cat in categories %}
+                <a href="{% url 'products:product_list' %}?category={{ cat.name|urlencode }}"
+                   class="pill {% if selected_category == cat.name %}active{% endif %}">
+                    {{ cat.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <main class="catalog-main">
+        {% if products %}
+            <div class="products-grid">
+                {% for product in products %}
+                    <article class="product-card">
+                        <div class="product-media">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                            {% else %}
+                                <div class="no-image">
+                                    <i class="fa-solid fa-image"></i>
+                                </div>
+                            {% endif %}
+                            {% if product.category %}
+                                <span class="media-badge">{{ product.category.name }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-body">
+                            <div class="product-meta">
+                                <span class="product-rating">
+                                    <i class="fa-solid fa-star"></i> {{ product.rating|default:"5.0" }}
+                                </span>
+                            </div>
+
+                            <h2 class="product-title">{{ product.name }}</h2>
+                            <p class="product-desc">
+                                {{ product.description|default:"Curated quality product available now at Jux Stores."|truncatewords:12 }}
+                            </p>
+
+                            <div class="product-footer">
+                                <div class="product-price">₦{{ product.price|floatformat:2 }}</div>
+                                <div class="product-actions">
+                                    <a href="{% url 'products:product_detail' product.id %}" class="btn-details">
+                                        Details
+                                    </a>
+                                    <form method="post" action="{% url 'cart:cart_add' product.id %}" class="cart-form">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-cart">
+                                            <i class="fa-solid fa-cart-plus"></i> Add
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>No products found</h3>
+                <p>Try clearing your search or switching to another category.</p>
+                <a href="{% url 'products:product_list' %}" class="btn-cart">View All Products</a>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- External JS -->
+    <script src="{% static 'js/product_list.js' %}"></script>
+</body>
+</html>
